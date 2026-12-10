@@ -1,6 +1,9 @@
 # lingu_compi
 LinguCompi es un sitio web hecho para lingüistas que quieren aprender lingüística computacional, con diagramas y elementos interactivos.
 
+[Abrir LinguCompi v1.0](https://lingucompi-v1-0.netlify.app/)
+*https://lingucompi-v1-0.netlify.app/*
+
 ### ¿Para quién es?
 Empieza donde estés y llega hasta donde quieras. Esta página es para ti si…
 - **Tienes curiosidad:** Estudias lingüística y quieres saber cómo funciona la lingüística computacional.
