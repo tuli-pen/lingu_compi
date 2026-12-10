@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lingu para cada perfil · LinguCompi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1C1530;--g:#22B07D;--gl:#BDEBD9;--p:#7B45E0;--pl:#E4D8FF;--y:#FFE89A}
+*{box-sizing:border-box}
+body{margin:0;background:#F7F2FF;background-image:radial-gradient(rgba(123,69,224,.16) 1.2px,transparent 1.5px);background-size:24px 24px;color:var(--ink);font-family:'Nunito',system-ui,sans-serif;font-size:17px;line-height:1.5}
+.in{max-width:1100px;margin:0 auto;padding:0 20px 50px}
+header{padding:28px 0 6px;text-align:center}
+h1{font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(30px,5vw,46px);margin:0;line-height:1.1}
+h1 span{color:var(--p)}
+.lead{margin:8px auto 0;max-width:36em;color:#5d5478}
+.intro{font-family:'Fredoka',sans-serif;font-weight:600;font-size:20px;text-align:center;margin:26px 0 6px}
+section{margin-top:34px}
+.ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-bottom:16px}
+.ph .tag{font-family:'Fredoka',sans-serif;font-weight:600;font-size:14px;background:var(--ink);color:var(--gl);border-radius:999px;padding:3px 12px}
+.ph h2{font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(24px,3.4vw,32px);margin:0}
+.ph p{flex-basis:100%;margin:0;color:#4b4463}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:3px solid var(--ink);border-radius:24px;box-shadow:5px 5px 0 var(--ink);overflow:hidden;display:flex;flex-direction:column}
+.art{background:var(--gl);border-bottom:3px solid var(--ink);padding:14px 10px 6px}
+.card:nth-child(2) .art{background:var(--pl)}
+.card:nth-child(3) .art{background:var(--y)}
+.art svg{width:100%;height:auto;display:block;overflow:visible}
+.meta{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.meta h3{font-family:'Fredoka',sans-serif;font-weight:700;font-size:21px;margin:0;line-height:1.15}
+.meta p{margin:0;font-size:15px;color:#4b4463;flex:1}
+.copy{align-self:flex-start;margin-top:6px;cursor:pointer;font:700 14px 'Nunito',sans-serif;color:var(--ink);background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:7px 12px;box-shadow:3px 3px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.copy:active{transform:translate(3px,3px);box-shadow:none}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;font-weight:800;padding:10px 16px;border-radius:12px;transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:860px){.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}.art{padding:10px 30px 4px}}
+</style>
+</head>
+<body>
+<div class="in">
+  <header>
+    <h1>Un Lingu para cada <span>perfil</span></h1>
+    <p class="lead">Tres dibujos por perfil para la sección “¿Para quién es?”. Cada uno tiene un botón para copiar su SVG, con las animaciones incluidas.</p>
+  </header>
+  <p class="intro">Empieza donde estés y llega hasta donde quieras. Esta página es para ti si…</p>
+  <div id="sections"></div>
+</div>
+<div class="toast" id="toast">¡SVG copiado!</div>
+
+<script>
+const I='#1a1a1a', P='#7B45E0', G='#22B07D', GL='#BDEBD9', PL='#E4D8FF', Y='#FFD34E';
+const S=(w,c=I)=>`fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
+const MONO="font-family=\"'JetBrains Mono',ui-monospace,Menlo,monospace\" font-weight=\"700\"";
+const ROUND="font-family=\"'Fredoka','Nunito',sans-serif\" font-weight=\"700\"";
+const float=(dy=6,dur=2.4,delay=0)=>`<animateTransform attributeName="transform" type="translate" values="0 0;0 ${-dy};0 0" dur="${dur}s" begin="${delay}s" repeatCount="indefinite"/>`;
+const blink='<animate attributeName="opacity" values="1;0" keyTimes="0;0.5" calcMode="discrete" dur="1.05s" repeatCount="indefinite"/>';
+
+const ARM={
+  lDown:`<polyline points="92,280 85,302 79,325" ${S(8)}/><path d="M79 325 L73 331 M79 325 L79 334 M79 325 L86 330" ${S(8)}/>`,
+  rDown:`<polyline points="268,298 274,310 277,326" ${S(8)}/><path d="M277 326 L271 332 M277 326 L278 335 M277 326 L284 331" ${S(8)}/>`,
+  rUp:`<polyline points="356,274 376,252 386,222" ${S(8)}/><path d="M386 222 L379 215 M386 222 L388 211 M386 222 L395 216" ${S(8)}/>`,
+  lUp:`<polyline points="50,266 30,246 22,216" ${S(8)}/><path d="M22 216 L15 211 M22 216 L20 206 M22 216 L29 209" ${S(8)}/>`
+};
+
+/* Lingu base: pantalla boceto, ojos prompt, sonrisa, menta, gafas tinta, reflejo, rebote */
+function lingu({back='',front='',fixed='',under='',mid='',arms=['lDown','rDown'],antenna=true,eyes=null,lift=0}={}){
+  const hop='<animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="2s" repeatCount="indefinite"/>';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -40 510 425" role="img" aria-label="Lingu">
+  ${under}
+  <g ${S(9)}><polyline points="163,${262-lift} 165,359 136,360"/><polyline points="217,${262-lift} 215,359 243,367"/></g>
+  <g transform="translate(0 ${-lift})"><g>${hop}
+    ${back}
+    ${arms.map(a=>ARM[a]||'').join('')}
+    ${antenna?`<line x1="191" y1="103" x2="190" y2="60" ${S(8)}/><circle cx="194" cy="45" r="14" fill="#fff" stroke="${I}" stroke-width="9"/>`:''}
+    <path d="M71 103 C130 99 250 99 311 104 C316 160 315 230 312 284 C230 290 140 288 72 282 C66 220 66 160 71 103 Z" fill="${GL}" stroke="${I}" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M195 246 Q206 258 219 247" ${S(6)}><animateTransform attributeName="transform" type="rotate" values="-6 207 250;6 207 250;-6 207 250" dur="3.6s" repeatCount="indefinite"/></path>
+    ${mid}
+    <g fill="rgba(255,255,255,.28)" stroke="${I}" stroke-width="9"><circle cx="107" cy="210" r="76"/><circle cx="298" cy="230" r="70"/></g>
+    <line x1="182.3" y1="220" x2="228.7" y2="220" stroke="${I}" stroke-width="9" stroke-linecap="butt"/>
+    <g ${S(6,'#fff')} opacity=".95"><path d="M58 178 Q63 159 81 150"/><path d="M255 198 Q260 179 276 172"/></g>
+    ${eyes!==null?eyes:`<path d="M111 199 L129 212 L111 225" ${S(6)}/><line x1="271" y1="239" x2="295" y2="239" ${S(6)}>${blink}</line>`}
+    ${front}
+  </g></g>
+  ${fixed}
+</svg>`;
+}
+
+/* ---------- ojos de pregunta ---------- */
+const EL=[120,212], ER=[283,226];
+const qGlyph=(ch,size=44)=>`<text x="0" y="0" text-anchor="middle" dominant-baseline="central" font-size="${size}" fill="${I}" ${ROUND}>${ch}</text>`;
+const qEye=([x,y],ch,anim)=>`<g transform="translate(${x} ${y})"><g>${anim}${qGlyph(ch)}</g></g>`;
+/* A: se inclinan de lado a lado, como dudando */
+const eyesTilt=qEye(EL,'?','<animateTransform attributeName="transform" type="rotate" values="-16;16;-16" dur="1.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/>')
+              +qEye(ER,'?','<animateTransform attributeName="transform" type="rotate" values="16;-16;16" dur="1.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/>');
+/* B: laten por turnos (uno crece mientras el otro descansa) */
+const eyesPop=qEye(EL,'?','<animateTransform attributeName="transform" type="scale" values="1;1.35;1;1" keyTimes="0;.2;.4;1" dur="1.4s" repeatCount="indefinite"/>')
+             +qEye(ER,'?','<animateTransform attributeName="transform" type="scale" values="1;1;1.35;1" keyTimes="0;.5;.7;1" dur="1.4s" repeatCount="indefinite"/>');
+/* C: ¿ y ? que saltan alternados */
+const eyesHop=qEye(EL,'¿','<animateTransform attributeName="transform" type="translate" values="0 0;0 -9;0 0;0 0" keyTimes="0;.25;.5;1" dur="1s" repeatCount="indefinite"/>')
+             +qEye(ER,'?','<animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -9;0 0" keyTimes="0;.5;.75;1" dur="1s" repeatCount="indefinite"/>');
+
+/* ojos de cursor: el izquierdo fijo y el derecho parpadeando */
+const eyesCursor=`<rect x="112" y="197" width="16" height="30" rx="1.5" fill="${I}"/><rect x="275" y="211" width="16" height="30" rx="1.5" fill="${I}">${blink}</rect>`;
+
+/* ---------- accesorios ---------- */
+const lupa=`<line x1="384" y1="226" x2="401" y2="199" ${S(11,I)}/><line x1="384" y1="226" x2="401" y2="199" ${S(5,P)}/>
+  <circle cx="414" cy="176" r="27" fill="rgba(255,255,255,.7)" stroke="${I}" stroke-width="8"/>
+  <text x="414" y="188" text-anchor="middle" font-size="34" fill="${P}" ${ROUND}>ñ</text>
+  <path d="M398 166 Q401 156 410 152" ${S(4,'#fff')}/>`;
+
+const preguntas=`<g>${float(8,2.2)}<text x="10" y="70" font-size="64" fill="${P}" stroke="${I}" stroke-width="4" paint-order="stroke" ${ROUND} transform="rotate(-14 10 70)">¿</text></g>
+  <g>${float(10,2.6,.4)}<text x="352" y="92" font-size="78" fill="${G}" stroke="${I}" stroke-width="4" paint-order="stroke" ${ROUND} transform="rotate(12 352 92)">?</text></g>
+  <g>${float(6,2,.9)}<text x="406" y="170" font-size="40" fill="${P}" stroke="${I}" stroke-width="3" paint-order="stroke" ${ROUND} transform="rotate(18 406 170)">?</text></g>
+  <g>${float(5,1.8,.2)}<path d="M268 18 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 Z" fill="${Y}" stroke="${I}" stroke-width="3" stroke-linejoin="round"/></g>`;
+
+const casco=`<path d="M98 98 Q104 22 191 20 Q278 22 284 98 Z" fill="#E8D5A6" stroke="${I}" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M103 84 Q191 70 279 84 L282 97 Q191 84 100 97 Z" fill="${P}"/>
+  <ellipse cx="191" cy="100" rx="148" ry="15" fill="#E8D5A6" stroke="${I}" stroke-width="7"/>
+  <line x1="191" y1="22" x2="192" y2="-4" ${S(7)}/><circle cx="194" cy="-14" r="11" fill="#fff" stroke="${I}" stroke-width="7"/>`;
+const red=`<line x1="388" y1="218" x2="409" y2="127" ${S(11,I)}/><line x1="388" y1="218" x2="409" y2="127" ${S(5,'#C08A4A')}/>
+  <defs><clipPath id="lgNetClip"><path d="M409 126 C408 176 428 206 444 204 C462 202 468 152 467 114 Z"/></clipPath></defs>
+  <path d="M409 126 C408 176 428 206 444 204 C462 202 468 152 467 114 Z" fill="rgba(255,255,255,.6)" stroke="${I}" stroke-width="4" stroke-linejoin="round"/>
+  <g clip-path="url(#lgNetClip)" ${S(2.4)}>
+    <path d="M404 136 Q438 132 472 124 M404 148 Q438 145 472 137 M404 160 Q438 158 472 150 M404 172 Q438 171 472 163 M404 184 Q438 184 472 176 M404 196 Q438 197 472 189"/>
+    <path d="M414 118 Q416 170 432 210 M424 116 Q428 170 440 210 M434 114 Q440 168 448 210 M444 112 Q450 166 456 210 M454 110 Q460 160 464 206"/>
+  </g>
+  <text x="440" y="176" text-anchor="middle" font-size="26" fill="${P}" stroke="${I}" stroke-width="3" paint-order="stroke" ${ROUND}>o</text>
+  <ellipse cx="438" cy="120" rx="30" ry="12" transform="rotate(-12 438 120)" fill="none" stroke="${I}" stroke-width="7"/>`;
+const letras=`<g>${float(9,1.9)}<text x="404" y="62" font-size="40" fill="${G}" stroke="${I}" stroke-width="3.5" paint-order="stroke" ${ROUND} transform="rotate(-16 404 62)">a</text></g>
+  <g>${float(7,2.3,.5)}<text x="448" y="40" font-size="34" fill="${P}" stroke="${I}" stroke-width="3.5" paint-order="stroke" ${ROUND} transform="rotate(12 448 40)">é</text></g>
+  <path d="M424 86 l6 -10 M438 90 l10 -8" ${S(3)}/>`;
+
+const libro=`<path d="M178 318 Q128 302 74 310 L76 362 Q128 354 178 368 Q228 354 280 362 L282 310 Q228 302 178 318 Z" fill="${P}" stroke="${I}" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M178 312 Q130 296 82 304 L84 352 Q130 344 178 360 Z" fill="#fff" stroke="${I}" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M178 312 Q226 296 274 304 L272 352 Q226 344 178 360 Z" fill="#fff" stroke="${I}" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M98 316 Q130 310 162 318 M98 328 Q130 322 162 330 M98 340 Q120 336 140 340" ${S(3,'#9b93b8')}/>
+  <path d="M196 340 L196 314 M196 340 L232 340 M196 340 L226 318" ${S(3.5,G)}/><path d="M220 316 L226 318 L224 324" ${S(3.5,G)}/>
+  <line x1="178" y1="312" x2="178" y2="360" ${S(4)}/>
+  <polyline points="92,280 86,300 82,318" ${S(8)}/><path d="M82 318 L78 326 M82 318 L85 327 M82 318 L91 323" ${S(7)}/>
+  <polyline points="268,298 272,308 274,318" ${S(8)}/><path d="M274 318 L268 324 M274 318 L274 328 M274 318 L281 323" ${S(7)}/>`;
+
+const lapiz=`<g transform="rotate(-26 110 80)">
+  <rect x="62" y="72" width="88" height="17" rx="3" fill="${Y}" stroke="${I}" stroke-width="5"/>
+  <line x1="66" y1="80.5" x2="146" y2="80.5" ${S(2.5,'#E0A800')}/>
+  <polygon points="150,72 172,80.5 150,89" fill="#F4D3A0" stroke="${I}" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="164,77.5 172,80.5 164,83.5" fill="${I}"/>
+  <rect x="44" y="72" width="16" height="17" rx="4" fill="#FF9BB3" stroke="${I}" stroke-width="5"/>
+  <rect x="58" y="72" width="7" height="17" fill="#C9C4D6" stroke="${I}" stroke-width="4"/></g>`;
+const hoja=`<g transform="rotate(8 400 166)">
+  <rect x="362" y="118" width="78" height="96" rx="6" fill="#fff" stroke="${I}" stroke-width="5"/>
+  <path d="M376 200 L376 132 M376 200 L428 200" ${S(3,'#9b93b8')}/>
+  <path d="M376 200 L418 146" ${S(4,G)}/><path d="M408 147 L418 146 L416 156" ${S(4,G)}/>
+  <path d="M376 200 L424 178" ${S(4,P)}/><path d="M414 175 L424 178 L418 186" ${S(4,P)}/>
+  <circle cx="398" cy="160" r="3.5" fill="${I}"/><circle cx="410" cy="190" r="3.5" fill="${I}"/></g>`;
+
+const birrete=`<path d="M146 84 L146 102 Q191 114 236 102 L236 84 Z" fill="#2B2240" stroke="${I}" stroke-width="6" stroke-linejoin="round"/>
+  <polygon points="191,48 276,70 191,92 106,70" fill="#3A2E58" stroke="${I}" stroke-width="6" stroke-linejoin="round"/>
+  <line x1="191" y1="70" x2="191" y2="34" ${S(7)}/><circle cx="194" cy="24" r="11" fill="#fff" stroke="${I}" stroke-width="7"/>
+  <polyline points="191,70 258,80 258,106" fill="none" stroke="${Y}" stroke-width="4" stroke-linecap="round"/>
+  <path d="M252 104 L264 104 L262 122 L254 122 Z" fill="${Y}" stroke="${I}" stroke-width="3" stroke-linejoin="round"/>`;
+const nube=`<g>${float(5,3)}
+  <circle cx="326" cy="98" r="6" fill="#fff" stroke="${I}" stroke-width="4"/>
+  <circle cx="344" cy="76" r="9" fill="#fff" stroke="${I}" stroke-width="4"/>
+  <path d="M352 52 C336 52 334 30 350 26 C350 4 378 -6 392 8 C404 -10 436 -4 436 18 C454 22 452 50 434 52 Z" fill="#fff" stroke="${I}" stroke-width="5" stroke-linejoin="round"/>
+  <g ${S(2,'#9b93b8')}><path d="M368 18 L394 10 M368 18 L394 28 M368 36 L394 10 M368 36 L394 28 M394 10 L418 20 M394 28 L418 20 M394 10 L418 36 M394 28 L418 36"/></g>
+  <circle cx="368" cy="18" r="5" fill="${G}" stroke="${I}" stroke-width="2.5"/><circle cx="368" cy="36" r="5" fill="${G}" stroke="${I}" stroke-width="2.5"/>
+  <circle cx="394" cy="10" r="5" fill="${P}" stroke="${I}" stroke-width="2.5"/><circle cx="394" cy="28" r="5" fill="${P}" stroke="${I}" stroke-width="2.5"/>
+  <circle cx="418" cy="20" r="5" fill="${Y}" stroke="${I}" stroke-width="2.5"/><circle cx="418" cy="36" r="5" fill="${Y}" stroke="${I}" stroke-width="2.5"/></g>`;
+
+const laptopDevice=`<rect x="206" y="226" width="196" height="128" rx="12" fill="#2B2240" stroke="${I}" stroke-width="8"/>
+  <rect x="218" y="238" width="172" height="104" rx="5" fill="#1C1530"/>
+  <text x="226" y="260" font-size="13" fill="${GL}" ${MONO}>&gt;&gt;&gt; import spacy</text>
+  <text x="226" y="279" font-size="13" fill="#C9B4FF" ${MONO}>&gt;&gt;&gt; doc = nlp(</text>
+  <text x="226" y="298" font-size="13" fill="#FFD479" ${MONO}>...   "¡hola!")</text>
+  <text x="226" y="317" font-size="13" fill="${GL}" ${MONO}>&gt;&gt;&gt; </text>
+  <rect x="262" y="307" width="8" height="13" fill="${GL}">${blink}</rect>
+  <polygon points="192,354 416,354 444,382 164,382" fill="#D9D0F5" stroke="${I}" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M206 362 H402 M198 372 H410" ${S(3.5,'#9b93b8')}/>`;
+const laptop=`<g transform="translate(83.7 99.3) scale(.72)">${laptopDevice}</g>
+  <g>${float(8,2.4)}<text x="378" y="92" font-size="40" fill="${G}" stroke="${I}" stroke-width="3.5" paint-order="stroke" ${MONO}>{ }</text></g>
+  <g>${float(6,2.8,.6)}<text x="-20" y="60" font-size="34" fill="${P}" stroke="${I}" stroke-width="3.5" paint-order="stroke" ${MONO}>&lt;/&gt;</text></g>`;
+
+const taza=`<g ${S(3.5,'#8d84a8')}><path d="M42 304 q-6 -8 0 -16 q6 -8 0 -16"><animate attributeName="opacity" values=".2;1;.2" dur="2s" repeatCount="indefinite"/></path>
+  <path d="M58 304 q-6 -8 0 -16 q6 -8 0 -16"><animate attributeName="opacity" values="1;.2;1" dur="2s" repeatCount="indefinite"/></path></g>
+  <path d="M70 324 q16 0 16 13 q0 13 -16 13" ${S(6)}/>
+  <rect x="30" y="314" width="42" height="46" rx="7" fill="${P}" stroke="${I}" stroke-width="6"/>
+  <text x="51" y="346" text-anchor="middle" font-size="22" fill="#fff" ${MONO}>#</text>`;
+const miniLaptop=`<rect x="300" y="290" width="92" height="60" rx="7" fill="#2B2240" stroke="${I}" stroke-width="5"/>
+  <rect x="308" y="297" width="76" height="46" rx="3" fill="#1C1530"/>
+  <g stroke-width="4" stroke-linecap="round"><line x1="314" y1="306" x2="332" y2="306" stroke="#C9B4FF"/><line x1="336" y1="306" x2="356" y2="306" stroke="${GL}"/>
+  <line x1="320" y1="316" x2="350" y2="316" stroke="#FFD479"/><line x1="314" y1="326" x2="340" y2="326" stroke="${GL}"/>
+  <line x1="314" y1="336" x2="320" y2="336" stroke="${GL}"><animate attributeName="opacity" values="1;0" keyTimes="0;0.5" calcMode="discrete" dur="1.05s" repeatCount="indefinite"/></line></g>
+  <polygon points="292,350 400,350 410,364 282,364" fill="#D9D0F5" stroke="${I}" stroke-width="5" stroke-linejoin="round"/>
+  <polyline points="268,298 280,324 288,354" ${S(8)}/><path d="M288 354 L281 359 M288 354 L289 364 M288 354 L296 359" ${S(7)}/>`;
+const codigo=`<g>${float(6,2.6)}<rect x="-18" y="-24" width="196" height="40" rx="12" fill="#fff" stroke="${I}" stroke-width="4"/>
+  <text x="-4" y="3" font-size="17" fill="${I}" ${MONO}><tspan fill="${P}">print</tspan>(<tspan fill="${G}">"¡hola!"</tspan>)</text></g>`;
+
+const audifonosBanda=`<path d="M48 150 C38 6 344 6 334 150" ${S(22)}/><path d="M48 150 C38 6 344 6 334 150" ${S(11,P)}/>`;
+const audifonosCopas=`<rect x="24" y="92" width="52" height="90" rx="22" fill="${P}" stroke="${I}" stroke-width="7"/>
+  <rect x="62" y="104" width="16" height="66" rx="8" fill="#C9B4FF" stroke="${I}" stroke-width="5"/>
+  <rect x="306" y="88" width="52" height="90" rx="22" fill="${P}" stroke="${I}" stroke-width="7"/>
+  <rect x="304" y="100" width="16" height="66" rx="8" fill="#C9B4FF" stroke="${I}" stroke-width="5"/>`;
+const notas=`<g>${float(8,2.2)}<path d="M-4 120 v-30 l18 -5 v30" ${S(4)}/><circle cx="-8" cy="121" r="6" fill="${I}"/><circle cx="10" cy="116" r="6" fill="${I}"/></g>`;
+const terminal=`<g>${float(5,3,.3)}<rect x="328" y="-26" width="124" height="86" rx="12" fill="#1C1530" stroke="${I}" stroke-width="5"/>
+  <circle cx="342" cy="-12" r="4" fill="#FF5F57"/><circle cx="354" cy="-12" r="4" fill="#FEBC2E"/><circle cx="366" cy="-12" r="4" fill="#28C840"/>
+  <text x="338" y="16" font-size="13" fill="${GL}" ${MONO}>&gt;&gt;&gt; import</text>
+  <text x="338" y="34" font-size="13" fill="#C9B4FF" ${MONO}>    spacy</text>
+  <text x="338" y="52" font-size="13" fill="${GL}" ${MONO}>&gt;&gt;&gt; </text>
+  <rect x="372" y="42" width="8" height="13" fill="${GL}">${blink}</rect></g>`;
+
+const PROFILES=[
+ {tag:'Perfil 1',title:'Tienes curiosidad',text:'Estudias lingüística y quieres saber cómo funciona la lingüística computacional.',items:[
+   {name:'Lingu con lupa',desc:'Inspecciona las palabras de cerca con una lupa que agranda una ñ. Ojos “? ?” que se inclinan de lado a lado, como dudando.',svg:lingu({arms:['lDown'],back:ARM.rUp+lupa,eyes:eyesTilt})},
+   {name:'¿Y esto cómo funciona?',desc:'Rodeado de signos de interrogación que flotan. Ojos “? ?” que laten por turnos.',svg:lingu({fixed:preguntas,eyes:eyesPop})},
+   {name:'Lingu explorador',desc:'Con casco de explorador y una red grande para cazar letras que se escapan. Ojos “¿ ?” que saltan alternados.',svg:lingu({antenna:false,arms:['lDown'],back:ARM.rUp+red,front:casco,fixed:letras,eyes:eyesHop})}
+ ]},
+ {tag:'Perfil 2',title:'Quieres entender la teoría a fondo',text:'Te interesa saber qué pasa dentro de cada modelo de NLP antes de pedirle a una IA que lo programe por ti.',items:[
+   {name:'Lingu lector',desc:'Sostiene un libro abierto con apuntes y un pequeño diagrama de vectores.',svg:lingu({arms:[],front:libro})},
+   {name:'Lápiz y diagrama',desc:'Con un lápiz en la cabeza y una hoja con vectores, como quien estudia para un parcial.',svg:lingu({arms:['lDown'],back:hoja+ARM.rUp,front:lapiz})},
+   {name:'Pensando en redes',desc:'Con birrete y una nube de pensamiento donde imagina una red neuronal.',svg:lingu({antenna:false,front:birrete,fixed:nube})}
+ ]},
+ {tag:'Perfil 3',title:'Tu meta es programar',text:'Sueñas con escribir tu propio código de lingüística computacional, línea por línea.',items:[
+   {name:'Frente al computador',desc:'Con patas más largas, mirando por encima de un portátil con código de spaCy, mientras flotan símbolos de código.',svg:lingu({lift:56,eyes:eyesCursor,fixed:laptop})},
+   {name:'Café y código',desc:'Taza humeante (con # de comentario de Python) en una mano y un portátil pequeño en la otra.',svg:lingu({arms:['lDown'],back:taza,front:miniLaptop,fixed:codigo,eyes:eyesCursor})},
+   {name:'Modo concentración',desc:'Con audífonos grandes puestos y una terminal flotante donde importa spaCy.',svg:lingu({back:audifonosBanda,mid:audifonosCopas,fixed:notas+terminal,eyes:eyesCursor})}
+ ]}
+];
+
+document.getElementById('sections').innerHTML=PROFILES.map((p,pi)=>`
+  <section>
+    <div class="ph"><span class="tag">${p.tag}</span><h2>${p.title}</h2><p>${p.text}</p></div>
+    <div class="grid">${p.items.map((it,ii)=>`
+      <div class="card"><div class="art">${it.svg}</div>
+        <div class="meta"><h3>${it.name}</h3><p>${it.desc}</p><button class="copy" data-p="${pi}" data-i="${ii}">Copiar SVG</button></div></div>`).join('')}
+    </div>
+  </section>`).join('');
+
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('.copy');if(!b)return;
+  const svg=PROFILES[b.dataset.p].items[b.dataset.i].svg;
+  try{await navigator.clipboard.writeText(svg)}catch(_){const a=document.createElement('textarea');a.value=svg;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
+  const t=document.getElementById('toast');t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1500);
+});
+</script>
+</body>
+</html>

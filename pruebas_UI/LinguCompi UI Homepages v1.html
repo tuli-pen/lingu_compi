@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinguCompi · 4 homepages divertidas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Lilita+One&family=Fredoka:wght@500;600;700&family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#1C1530}
+button{font:inherit;color:inherit}
+.ver{display:none;min-height:100vh}
+.ver.on{display:block}
+.ver [id]{scroll-margin-top:60px}
+.lingu{width:100%;height:auto;display:block;overflow:visible}
+:root{--ink:#1C1530;--g:#22B07D;--gl:#BDEBD9;--gd:#0F6E4D;--p:#7B45E0;--pl:#E4D8FF;--pd:#3B1C80}
+
+/* selector (no es parte del diseño) */
+.sw{position:sticky;top:0;z-index:100;background:#26232e;color:#fff;display:flex;align-items:center;gap:8px;padding:8px 12px;font:500 13px/1 system-ui,sans-serif;overflow-x:auto;white-space:nowrap;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.sw .lbl{opacity:.65;margin-right:4px}
+.sw button{color:#fff;background:transparent;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 13px;cursor:pointer;flex:none;font:inherit}
+.sw button.on{background:#fff;color:#26232e;border-color:#fff}
+
+/* botón divertido compartido */
+.fb{display:inline-block;cursor:pointer;text-decoration:none;font-weight:700;border:3px solid var(--ink);border-radius:16px;padding:10px 18px;box-shadow:4px 4px 0 var(--ink);background:var(--g);color:#fff;transition:transform .1s,box-shadow .1s}
+.fb:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.fb:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.fb.p{background:var(--p)}
+.fb.w{background:#fff;color:var(--ink)}
+
+/* ===================== V3 · MAPA DIVERTIDO ===================== */
+.v3{--ink:#1C1530;--g:#22B07D;--gl:#BDEBD9;--p:#7B45E0;--pl:#E4D8FF;background:#F7F2FF;background-image:radial-gradient(rgba(123,69,224,.16) 1.2px,transparent 1.5px);background-size:24px 24px;color:var(--ink);font-family:'Nunito',system-ui,sans-serif;font-size:17px;line-height:1.55}
+.v3 .in{max-width:900px;margin:0 auto;padding:0 20px}
+.v3 .top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.v3 .logo{font-family:'Fredoka',sans-serif;font-weight:700;font-size:27px}
+.v3 .g{color:var(--g)}
+.v3 .p{color:var(--p)}
+.v3 .btn{display:inline-block;font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px;background:var(--p);color:#fff;text-decoration:none;border:3px solid var(--ink);border-radius:16px;padding:9px 18px;box-shadow:4px 4px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.v3 .btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.v3 .btn.g{background:var(--g)}
+.v3 .hero{text-align:center;padding:12px 0 40px}
+.v3 .bubble{position:relative;display:inline-block;max-width:470px;background:#fff;border:3px solid var(--ink);border-radius:26px;padding:16px 22px;font-family:'Fredoka',sans-serif;font-weight:500;font-size:clamp(18px,2.6vw,22px);line-height:1.35;box-shadow:5px 5px 0 var(--ink);margin-bottom:4px}
+.v3 .bubble::after{content:"";position:absolute;bottom:-16px;left:50%;width:24px;height:24px;background:#fff;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg)}
+.v3 .big{width:min(320px,74vw);margin:0 auto}
+.v3 h1{font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(34px,6vw,56px);line-height:1.08;margin:12px 0 22px}
+.v3 .hl{background:var(--gl);padding:0 .15em;border-radius:12px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.v3 h2{font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(28px,4.5vw,40px);text-align:center;margin:0 0 26px}
+.v3 .blk{padding:44px 0}
+.v3 .chat{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.v3 .msg{display:flex;gap:10px;align-items:flex-end}
+.v3 .msg.me{flex-direction:row-reverse}
+.v3 .av{width:58px;flex:none;background:var(--gl);border:3px solid var(--ink);border-radius:50%;overflow:hidden;aspect-ratio:1;display:grid;place-items:center;padding:5px}
+.v3 .av.stu{background:var(--pl);font-family:'Fredoka',sans-serif;font-weight:700;color:var(--p);font-size:18px;padding:0}
+.v3 .msg p{margin:0;padding:12px 16px;border:3px solid var(--ink);border-radius:20px;max-width:80%;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.v3 .msg.lg p{background:var(--gl);border-bottom-left-radius:6px}
+.v3 .msg.me p{background:var(--pl);border-bottom-right-radius:6px}
+.v3 .how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.v3 .hc{background:#fff;border:3px solid var(--ink);border-radius:24px;box-shadow:5px 5px 0 var(--ink);padding:16px 18px 20px;text-align:center}
+.v3 .hc:nth-child(2){background:var(--gl)}
+.v3 .hc:nth-child(3){background:var(--pl)}
+.v3 .hc .lgm{width:130px;margin:0 auto 6px}
+.v3 .hc h3{font-family:'Fredoka',sans-serif;font-size:23px;margin:0 0 4px}
+.v3 .hc p{margin:0;font-size:15.5px}
+.v3 .map{position:relative;max-width:760px;margin:0 auto;padding-top:56px}
+.v3 .map svg.path{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible}
+.v3 .st{position:relative;z-index:1;display:flex;align-items:center;gap:18px;margin-bottom:48px}
+.v3 .st.alt{flex-direction:row-reverse}
+.v3 .badge{flex:none;width:76px;height:76px;border-radius:50%;border:3px solid var(--ink);background:var(--g);color:#fff;display:grid;place-items:center;font-family:'Fredoka',sans-serif;font-weight:700;font-size:32px;box-shadow:4px 4px 0 var(--ink)}
+.v3 .st.alt .badge{background:var(--p)}
+.v3 .sc{flex:1;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:16px 18px;box-shadow:4px 4px 0 var(--ink);max-width:520px;position:relative}
+.v3 .sc h3{font-family:'Fredoka',sans-serif;font-size:22px;margin:0 0 4px;line-height:1.2}
+.v3 .sc p{margin:0;font-size:15.5px}
+.v3 .tag{display:inline-block;font-family:'Fredoka',sans-serif;font-size:13px;font-weight:600;background:var(--pl);border:2px solid var(--ink);border-radius:999px;padding:1px 10px;margin-bottom:6px}
+.v3 .here{position:absolute;top:-70px;right:-4px;width:84px}
+.v3 .here span{position:absolute;right:86px;top:22px;white-space:nowrap;font-family:'Fredoka',sans-serif;font-weight:600;font-size:14px;background:var(--ink);color:#fff;border-radius:10px;padding:3px 9px}
+.v3 .st.soon .badge{background:#fff;color:var(--ink);font-size:26px}
+.v3 .st.soon .sc{background:transparent;border-style:dashed;box-shadow:none}
+.v3 .foot{text-align:center;padding:10px 0 40px;font-size:14px;color:#5d5478}
+@media (max-width:700px){
+  .v3 .how{grid-template-columns:1fr}
+  .v3 .hc{display:grid;grid-template-columns:96px 1fr;text-align:left;align-items:center;gap:0 12px}
+  .v3 .hc .lgm{width:96px;margin:0;grid-row:span 2}
+  .v3 .st,.v3 .st.alt{flex-direction:row;gap:14px;margin-bottom:38px}
+  .v3 .badge{width:58px;height:58px;font-size:25px}
+  .v3 .here{width:64px;top:-56px}
+  .v3 .here span{right:66px;top:16px}
+}
+
+
+/* ======================= A · CUADERNO ======================= */
+.va{background-color:#FFFDF7;background-image:linear-gradient(90deg,transparent 54px,rgba(34,176,125,.4) 54px,rgba(34,176,125,.4) 56px,transparent 56px),repeating-linear-gradient(transparent 0 31px,rgba(123,69,224,.14) 31px 32px);font-size:17px;line-height:1.55}
+.va .in{max-width:1020px;margin:0 auto;padding:0 24px 0 84px}
+.va .hand{font-family:'Caveat',cursive;font-weight:700}
+.va .sk{border-radius:255px 15px 225px 15px/15px 225px 15px 255px}
+.va .top{display:flex;justify-content:space-between;align-items:center;padding:16px 0 4px}
+.va .logo{font-family:'Caveat',cursive;font-weight:700;font-size:38px;line-height:1;position:relative}
+.va .logo b{color:var(--p)}
+.va .logo svg{position:absolute;left:0;bottom:-8px;width:100%;height:12px}
+.va .top .fb{font-family:'Caveat',cursive;font-size:24px;padding:4px 18px}
+.va .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding:30px 0 50px}
+.va h1{font-family:'Caveat',cursive;font-weight:700;font-size:clamp(50px,7.4vw,88px);line-height:.95;margin:0 0 18px}
+.va mark{background:linear-gradient(transparent 55%,var(--gl) 55%,var(--gl) 92%,transparent 92%);color:inherit;padding:0 .1em}
+.va mark.p{background:linear-gradient(transparent 55%,var(--pl) 55%,var(--pl) 92%,transparent 92%)}
+.va .lead{font-size:19px;max-width:28em;margin:0 0 24px}
+.va .hero .fb{font-family:'Caveat',cursive;font-size:26px;padding:6px 22px}
+.va .art{position:relative;max-width:400px;width:100%;justify-self:center}
+.va .bub{position:relative;background:#fff;border:3px solid var(--ink);padding:14px 18px;font-family:'Caveat',cursive;font-weight:700;font-size:25px;line-height:1.15;min-height:92px;margin:0 10px 18px 0;box-shadow:3px 4px 0 rgba(28,21,48,.15)}
+.va .bub::after{content:"";position:absolute;bottom:-15px;left:56%;width:22px;height:22px;background:#fff;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg)}
+.va .bub.pop{animation:vaPop .35s ease}
+@keyframes vaPop{0%{transform:scale(.92)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+.va .pola{display:block;position:relative;width:86%;margin:0 auto;background:#fff;border:none;padding:14px 14px 52px;box-shadow:5px 8px 0 rgba(28,21,48,.16),0 0 0 1px rgba(0,0,0,.06);transform:rotate(2.5deg);cursor:pointer;transition:transform .2s}
+.va .pola:hover{transform:rotate(0) scale(1.02)}
+.va .pola .pic{display:block;background:var(--gl);padding:16px 10px 4px}
+.va .pola .cap{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-family:'Caveat',cursive;font-weight:700;font-size:26px}
+.va .tape{position:absolute;top:-14px;left:50%;width:110px;height:30px;margin-left:-55px;background:repeating-linear-gradient(45deg,rgba(123,69,224,.55) 0 8px,rgba(123,69,224,.38) 8px 16px);transform:rotate(-4deg)}
+.va .hint{position:absolute;right:-6px;bottom:30px;font-family:'Caveat',cursive;font-weight:700;font-size:24px;color:var(--p);transform:rotate(-8deg)}
+.va .blk{padding:40px 0}
+.va h2{font-family:'Caveat',cursive;font-weight:700;font-size:clamp(42px,5.5vw,58px);line-height:1;margin:0 0 26px}
+.va h2 .prog{font-family:'Nunito';font-weight:800;font-size:16px;background:var(--ink);color:#fff;border-radius:999px;padding:4px 12px;vertical-align:middle;margin-left:8px}
+.va .notes{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.va .note{position:relative;padding:28px 22px 22px;min-height:170px;box-shadow:3px 7px 0 rgba(28,21,48,.13);transition:transform .2s}
+.va .note:nth-child(1){background:var(--gl);transform:rotate(-3deg)}
+.va .note:nth-child(2){background:var(--pl);transform:rotate(2deg)}
+.va .note:nth-child(3){background:#D8F5C6;transform:rotate(-1.5deg)}
+.va .note:hover{transform:rotate(0) scale(1.04)}
+.va .note::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:22px;margin-left:-35px;background:rgba(255,255,255,.65);transform:rotate(3deg)}
+.va .note h3{font-family:'Caveat',cursive;font-weight:700;font-size:32px;line-height:1;margin:0 0 8px}
+.va .note p{margin:0;font-size:16px}
+.va .stampw{text-align:center;margin-top:30px}
+.va .stamp{display:inline-block;font-family:'Lilita One',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--p);border:4px double var(--p);border-radius:10px;padding:8px 16px;transform:rotate(-5deg);font-size:17px;opacity:.9}
+.va .pols{display:flex;align-items:center;justify-content:center;gap:4px}
+.va .pc{background:#fff;padding:12px 12px 16px;box-shadow:4px 7px 0 rgba(28,21,48,.15),0 0 0 1px rgba(0,0,0,.06);width:220px;flex:none;text-align:center;transition:transform .2s}
+.va .pc:nth-child(1){transform:rotate(-3deg)}
+.va .pc:nth-child(3){transform:rotate(2deg)}
+.va .pc:nth-child(5){transform:rotate(-1deg)}
+.va .pc:hover{transform:rotate(0) translateY(-6px)}
+.va .pc .pic{background:var(--pl);padding:12px 18px 2px}
+.va .pc:nth-child(3) .pic{background:var(--gl)}
+.va .pc h3{font-family:'Caveat',cursive;font-weight:700;font-size:32px;margin:8px 0 0;line-height:1}
+.va .pc p{margin:4px 0 0;font-size:15px}
+.va .arrow{width:60px;flex:none}
+.va .sub{margin:-14px 0 22px;font-size:16px}
+.va .check{list-style:none;margin:0;padding:0;display:grid;gap:14px;max-width:720px}
+.va .check label{display:flex;gap:16px;align-items:flex-start;cursor:pointer;background:rgba(255,255,255,.75);border:2.5px solid var(--ink);border-radius:18px 6px 20px 8px;padding:14px 16px;transition:background .2s}
+.va .check input{position:absolute;opacity:0;pointer-events:none}
+.va .box{flex:none;width:40px;height:40px;border:3px solid var(--ink);background:#fff;display:grid;place-items:center;margin-top:2px}
+.va .box svg{width:34px;height:34px}
+.va .box path{fill:none;stroke:var(--g);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:50;stroke-dashoffset:50;transition:stroke-dashoffset .35s ease}
+.va .check input:checked+.box path{stroke-dashoffset:0}
+.va .check input:checked~.ct h3{text-decoration:line-through;text-decoration-color:var(--g);text-decoration-thickness:4px}
+.va .check input:checked~.ct{opacity:.7}
+.va .check li:has(input:checked) label{background:rgba(189,235,217,.55)}
+.va .check input:focus-visible+.box{outline:3px solid var(--p);outline-offset:3px}
+.va .ct h3{font-family:'Caveat',cursive;font-weight:700;font-size:32px;line-height:1;margin:0 0 4px}
+.va .ct p{margin:0;font-size:15.5px}
+.va .tag{float:right;font-size:12px;font-weight:800;background:var(--pl);color:var(--pd);border-radius:999px;padding:2px 10px;margin-left:8px}
+.va .end{display:flex;align-items:center;gap:14px;margin-top:22px;max-width:720px}
+.va .end .mini{width:110px;flex:none}
+.va .end .bub{margin:0;min-height:0;flex:1;font-size:24px}
+.va .end .bub::after{left:-14px;bottom:auto;top:40%;transform:rotate(135deg)}
+.va .foot{padding:20px 0 40px;font-family:'Caveat',cursive;font-size:24px;color:#5d5478}
+@media (max-width:780px){
+  .va{background-image:repeating-linear-gradient(transparent 0 31px,rgba(123,69,224,.14) 31px 32px)}
+  .va .in{padding:0 18px}
+  .va .hero{grid-template-columns:1fr;padding-top:14px;gap:10px}
+  .va .art{order:-1;max-width:320px}
+  .va .bub{font-size:22px;min-height:0}
+  .va .notes{grid-template-columns:1fr;gap:20px}
+  .va .pols{flex-direction:column}
+  .va .arrow{transform:rotate(90deg);width:46px;margin:-4px 0}
+  .va .pc{width:min(260px,80vw)}
+  .va .hint{position:static;display:block;text-align:right;margin-top:6px;font-size:22px}
+}
+
+/* ======================= B · VIDEOJUEGO ======================= */
+.vb{background:#6F3BDA;background-image:radial-gradient(rgba(255,255,255,.12) 2px,transparent 2.5px),radial-gradient(rgba(255,255,255,.12) 2px,transparent 2.5px);background-size:40px 40px;background-position:0 0,20px 20px;font-size:17px;line-height:1.5;color:var(--ink)}
+.vb .in{max-width:1080px;margin:0 auto;padding:0 18px 40px}
+.vb .hud{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.vb .logo{font-family:'Lilita One',sans-serif;font-size:26px;color:#fff;letter-spacing:.02em;text-shadow:3px 3px 0 var(--ink)}
+.vb .stats{display:flex;gap:10px;font-family:'Lilita One',sans-serif;font-size:18px}
+.vb .stats span{background:var(--ink);color:#fff;border-radius:12px;padding:5px 12px}
+.vb .hearts{color:#FF6B8B!important}
+.vb .xp b{color:var(--gl);display:inline-block;min-width:2ch}
+.vb .xp.bump b{animation:vbBump .4s}
+@keyframes vbBump{50%{transform:scale(1.6)}}
+.vb .title{text-align:center;padding:16px 0 40px;color:#fff}
+.vb .pre{font-family:'Lilita One',sans-serif;letter-spacing:.12em;text-transform:uppercase;font-size:15px;margin:0;color:var(--gl)}
+.vb .big{font-family:'Lilita One',sans-serif;font-weight:400;font-size:clamp(54px,11vw,120px);line-height:1;margin:4px 0 0;color:var(--gl);-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;text-shadow:0 8px 0 var(--ink);letter-spacing:.01em}
+.vb .stage{position:relative;width:min(300px,70vw);margin:6px auto 0}
+.vb .spot{position:absolute;left:8%;right:8%;bottom:2%;height:16%;background:var(--gl);border:4px solid var(--ink);border-radius:50%}
+.vb .stage .lg{position:relative}
+.vb .dialog{position:relative;max-width:620px;margin:6px auto 22px;background:var(--ink);color:#fff;border:4px solid #fff;outline:4px solid var(--ink);border-radius:14px;padding:14px 18px 18px;text-align:left;font-size:18px;min-height:96px}
+.vb .dialog b{font-family:'Lilita One',sans-serif;font-weight:400;color:var(--gl);letter-spacing:.06em}
+.vb .dialog p{margin:4px 0 0}
+.vb .tri{position:absolute;right:14px;bottom:6px;color:var(--gl);animation:vbTri .8s infinite alternate}
+@keyframes vbTri{to{transform:translateY(4px)}}
+.vb .start{display:inline-block;font-family:'Lilita One',sans-serif;font-size:28px;letter-spacing:.06em;color:var(--ink);background:#FFD34E;border:4px solid var(--ink);border-radius:18px;padding:10px 30px;box-shadow:0 6px 0 var(--ink);text-decoration:none;animation:vbPulse 1.2s ease-in-out infinite}
+@keyframes vbPulse{50%{transform:scale(1.07)}}
+.vb .panel{background:#fff;border:4px solid var(--ink);border-radius:30px;box-shadow:0 8px 0 var(--ink);padding:26px;margin-bottom:28px}
+.vb h2{font-family:'Lilita One',sans-serif;font-weight:400;font-size:clamp(30px,4.5vw,42px);margin:0;letter-spacing:.01em}
+.vb .sub{margin:2px 0 20px;color:#5b5373}
+.vb .chars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.vb .ch{text-align:left;cursor:pointer;background:#F6F2FF;border:4px solid var(--ink);border-radius:22px;padding:16px;transition:transform .15s,background .15s;position:relative}
+.vb .ch:hover{transform:translateY(-4px)}
+.vb .ch.sel{background:var(--gl);box-shadow:0 6px 0 var(--ink)}
+.vb .ch .av{width:58px;height:58px;border-radius:16px;border:4px solid var(--ink);display:grid;place-items:center;font-family:'Lilita One',sans-serif;font-size:22px;background:var(--p);color:#fff;margin-bottom:10px}
+.vb .ch:nth-child(2) .av{background:var(--g)}
+.vb .ch:nth-child(3) .av{background:#FFD34E;color:var(--ink)}
+.vb .ch h3{font-family:'Lilita One',sans-serif;font-weight:400;font-size:21px;margin:0 0 10px;line-height:1.1}
+.vb .stat{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:13px;font-weight:800;margin-bottom:6px}
+.vb .bars{display:flex;gap:3px}
+.vb .bars i{width:14px;height:12px;border:2px solid var(--ink);border-radius:3px;background:#fff}
+.vb .bars i.f{background:var(--p)}
+.vb .stat small{grid-column:1/-1;font-weight:600;color:#6b6385}
+.vb .ok{position:absolute;top:12px;right:12px;font-family:'Lilita One',sans-serif;font-size:14px;background:var(--ink);color:var(--gl);border-radius:10px;padding:3px 9px;opacity:0;transform:scale(.6);transition:.2s}
+.vb .ch.sel .ok{opacity:1;transform:scale(1)}
+.vb .tip{margin:18px 0 0;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px}
+.vb .tip b{font-family:'Lilita One',sans-serif;font-weight:400;color:var(--gl)}
+.vb .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.vb .fc{display:block;width:100%;perspective:900px;height:270px;cursor:pointer;background:none;border:none;padding:0;text-align:center}
+.vb .fc .inr{display:block;position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.vb .fc.flip .inr{transform:rotateY(180deg)}
+.vb .fc .fr,.vb .fc .bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:4px solid var(--ink);border-radius:22px;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.vb .fc .fr{background:var(--pl)}
+.vb .fc:nth-child(2) .fr{background:var(--gl)}
+.vb .fc:nth-child(3) .fr{background:#FFE89A}
+.vb .fc .bk{background:var(--ink);color:#fff;transform:rotateY(180deg);font-size:16px}
+.vb .fc .cn{position:absolute;top:10px;left:14px;font-family:'Lilita One',sans-serif;font-size:24px}
+.vb .fc .lgm{width:120px}
+.vb .fc h3{font-family:'Lilita One',sans-serif;font-weight:400;font-size:28px;margin:4px 0 0}
+.vb .fc small{font-weight:800;color:#5b5373}
+.vb .fc .bk h3{color:var(--gl);margin-bottom:8px}
+.vb .board{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:12px;align-items:start;background:var(--gl);border:4px solid var(--ink);border-radius:24px;padding:96px 16px 26px}
+.vb .board svg.path{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.vb .tile{position:relative;z-index:1;cursor:pointer;background:#fff;border:4px solid var(--ink);border-radius:18px;padding:10px 6px;text-align:center;min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .15s}
+.vb .tile:nth-child(even of .tile){margin-top:46px}
+.vb .tile:hover{transform:translateY(-3px)}
+.vb .tile .n{width:40px;height:40px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font-family:'Lilita One',sans-serif;font-size:20px;color:#fff;background:var(--g);margin-bottom:6px;flex:none}
+.vb .tile.alt .n{background:var(--p)}
+.vb .tile.sp .n{background:#FFD34E;color:var(--ink)}
+.vb .tile h4{margin:0;font-family:'Lilita One',sans-serif;font-weight:400;font-size:15px;line-height:1.1}
+.vb .tile.act{background:#FFF6CF;box-shadow:0 5px 0 var(--ink)}
+.vb .token{position:absolute;z-index:3;width:84px;left:0;top:0;transition:left .28s ease,top .28s ease;pointer-events:none}
+.vb .token.hop{animation:vbHop .28s ease}
+@keyframes vbHop{50%{transform:translateY(-16px)}}
+.vb .ctrl{display:flex;align-items:center;gap:14px;margin:18px 0 0;flex-wrap:wrap}
+.vb .die{width:64px;height:64px;border:4px solid var(--ink);border-radius:14px;background:#fff;box-shadow:0 5px 0 var(--ink);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:7px;cursor:pointer}
+.vb .die i{width:11px;height:11px;border-radius:50%;place-self:center;background:transparent}
+.vb .die i.on{background:var(--ink)}
+.vb .die.roll{animation:vbRoll .5s ease}
+@keyframes vbRoll{50%{transform:rotate(200deg) scale(1.1)}100%{transform:rotate(360deg)}}
+.vb .ctrl .fb{font-family:'Lilita One',sans-serif;font-weight:400;font-size:20px;letter-spacing:.03em;background:#FFD34E;color:var(--ink)}
+.vb .info{flex:1;min-width:240px;background:#F6F2FF;border:4px solid var(--ink);border-radius:18px;padding:12px 16px}
+.vb .info b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:20px}
+.vb .info p{margin:2px 0 0;font-size:15.5px}
+.vb .info .lv{display:inline-block;font-size:12px;font-weight:800;background:var(--ink);color:var(--gl);border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:middle}
+.vb .foot{text-align:center;color:#fff;font-family:'Lilita One',sans-serif;letter-spacing:.05em;opacity:.85;padding-top:6px}
+@media (max-width:860px){
+  .vb .chars,.vb .cards{grid-template-columns:1fr}
+  .vb .fc{height:220px}
+  .vb .board{grid-template-columns:1fr;gap:12px;padding:18px 16px}
+  .vb .tile,.vb .tile:nth-child(even of .tile){margin-top:0;flex-direction:row;justify-content:flex-start;gap:12px;min-height:64px;padding:10px 92px 10px 12px;text-align:left}
+  .vb .tile .n{margin:0}
+  .vb .token{width:68px}
+  .vb .panel{padding:20px;border-radius:24px}
+  .vb .ctrl .info{order:3;flex-basis:100%}
+}
+
+/* ======================= C · CHAT ======================= */
+.vc{background:var(--gl);background-image:radial-gradient(rgba(123,69,224,.22) 1.5px,transparent 2px);background-size:22px 22px;font-size:16px;line-height:1.5}
+.vc .in{max-width:1120px;margin:0 auto;padding:0 20px 40px}
+.vc .top{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.vc .logo{font-family:'Fredoka',sans-serif;font-weight:700;font-size:27px}
+.vc .logo b{color:var(--p)}
+.vc .top .fb{font-family:'Fredoka',sans-serif;font-weight:600;padding:8px 16px;background:var(--p)}
+.vc .grid{display:grid;grid-template-columns:1fr 520px;gap:40px;align-items:center;padding:10px 0 20px}
+.vc h1{font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(34px,5vw,56px);line-height:1.04;margin:0 0 10px}
+.vc h1 span{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:0 .2em;box-shadow:4px 4px 0 var(--ink);display:inline-block;transform:rotate(-1.5deg);margin-top:6px;color:var(--p)}
+.vc .side .big{width:min(330px,80%);margin:20px auto 0}
+.vc .side .hint{text-align:center;font-weight:700;color:var(--gd);margin:6px 0 0}
+.vc .phone{background:#fff;border:4px solid var(--ink);border-radius:34px;box-shadow:8px 8px 0 var(--ink);display:flex;flex-direction:column;height:min(720px,calc(100vh - 110px));min-height:520px;overflow:hidden}
+.vc .ph-head{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:3px solid var(--ink);background:var(--p);color:#fff}
+.vc .ph-head .av{width:48px;height:48px;border-radius:50%;background:var(--gl);border:3px solid var(--ink);padding:4px;flex:none}
+.vc .ph-head b{font-family:'Fredoka',sans-serif;font-size:19px;display:block;line-height:1.1}
+.vc .ph-head small{font-size:13px;opacity:.9}
+.vc .ph-head small::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#7CF2BE;margin-right:6px}
+.vc .ph-head .rs{margin-left:auto;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:12px;width:40px;height:40px;cursor:pointer;font-size:18px;font-weight:800}
+.vc .msgs{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:10px;background:#FAF7FF;scroll-behavior:smooth}
+.vc .m{max-width:84%;padding:10px 14px;border:3px solid var(--ink);border-radius:20px;animation:vcIn .3s ease both}
+@keyframes vcIn{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.vc .m.bot{background:var(--gl);align-self:flex-start;border-bottom-left-radius:6px}
+.vc .m.me{background:var(--p);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+.vc .m.stk{background:none;border:none;padding:0;width:150px}
+.vc .m.rich{background:#fff;max-width:94%;width:94%}
+.vc .typing{display:flex;gap:5px;padding:14px 16px}
+.vc .typing i{width:8px;height:8px;border-radius:50%;background:var(--ink);animation:vcDot 1s infinite}
+.vc .typing i:nth-child(2){animation-delay:.15s}
+.vc .typing i:nth-child(3){animation-delay:.3s}
+@keyframes vcDot{30%{transform:translateY(-5px)}}
+.vc .chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;border-top:3px solid var(--ink);background:#fff;min-height:68px}
+.vc .chip{cursor:pointer;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:7px 14px;font-weight:800;font-size:14.5px;box-shadow:3px 3px 0 var(--ink);transition:transform .1s}
+.vc .chip:active{transform:translate(3px,3px);box-shadow:none}
+.vc .chip.go{background:var(--g);color:#fff}
+.vc .chk{list-style:none;margin:6px 0;padding:0;display:grid;gap:6px}
+.vc .chk li{display:flex;gap:8px;align-items:center;font-weight:700}
+.vc .chk li::before{content:"✓";width:22px;height:22px;border-radius:50%;background:var(--g);color:#fff;border:2px solid var(--ink);display:grid;place-items:center;font-size:12px;flex:none}
+.vc .how{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.vc .how div{border:3px solid var(--ink);border-radius:16px;padding:8px 6px;text-align:center;background:var(--pl)}
+.vc .how div:nth-child(2){background:var(--gl)}
+.vc .how .lgm{width:70px;margin:0 auto}
+.vc .how b{font-family:'Fredoka',sans-serif;font-size:17px;display:block}
+.vc .how small{font-size:12.5px;line-height:1.3;display:block}
+.vc .route{list-style:none;margin:8px 0 10px;padding:0;position:relative}
+.vc .route::before{content:"";position:absolute;left:16px;top:14px;bottom:14px;border-left:4px dotted var(--p)}
+.vc .route li{position:relative;padding:0 0 12px 46px}
+.vc .route .n{position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;border:3px solid var(--ink);background:var(--g);color:#fff;display:grid;place-items:center;font-family:'Fredoka',sans-serif;font-weight:700}
+.vc .route li:nth-child(even) .n{background:var(--p)}
+.vc .route b{font-family:'Fredoka',sans-serif;font-size:17px;display:block;line-height:1.2;padding-top:6px}
+.vc .route small{display:block;font-size:13.5px;color:#4b4463}
+@media (max-width:900px){
+  .vc .grid{grid-template-columns:1fr;gap:18px}
+  .vc .side{display:grid;grid-template-columns:1fr 120px;align-items:center;gap:10px}
+  .vc .side .big{width:120px;margin:0;grid-row:span 2;grid-column:2}
+  .vc .side h1{grid-column:1}
+  .vc .side .hint{grid-column:1;text-align:left;font-size:14px}
+  .vc .phone{height:auto;min-height:0;border-radius:26px;box-shadow:6px 6px 0 var(--ink)}
+  .vc .msgs{overflow:visible;min-height:360px}
+  .vc .chips{position:sticky;bottom:0;border-radius:0 0 22px 22px}
+}
+
+/* ======================= D · HISTORIA CON SCROLL ======================= */
+.vd{background:#F4EEFF;font-size:17px;line-height:1.55}
+.vd .in{max-width:1180px;margin:0 auto;padding:0 20px}
+.vd .top{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.vd .logo{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:28px;line-height:1}
+.vd .logo span{color:var(--g)}
+.vd .logo b{color:var(--p)}
+.vd .top .fb{font-family:'Baloo 2',sans-serif;font-weight:800;padding:6px 18px}
+.vd .grid{display:grid;grid-template-columns:330px 1fr;gap:30px;align-items:start}
+.vd .dock{position:sticky;top:64px;height:calc(100vh - 80px);display:flex;align-items:center;z-index:20}
+.vd .dk{width:100%}
+.vd .bub{position:relative;background:#fff;border:3px solid var(--ink);border-radius:24px;padding:14px 18px;font-family:'Baloo 2',sans-serif;font-weight:600;font-size:20px;line-height:1.25;box-shadow:4px 4px 0 var(--ink);margin-bottom:20px;min-height:84px}
+.vd .bub::after{content:"";position:absolute;bottom:-15px;left:48%;width:22px;height:22px;background:#fff;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg)}
+.vd .bub.pop{animation:vdPop .35s ease}
+@keyframes vdPop{0%{transform:scale(.9)}60%{transform:scale(1.04)}}
+.vd .dl{display:block;width:100%;background:none;border:none;padding:0;cursor:pointer}
+.vd .dl.jump{animation:vdJump .6s ease}
+@keyframes vdJump{30%{transform:translateY(-40px) rotate(-6deg)}60%{transform:translateY(0) rotate(4deg)}80%{transform:translateY(-8px)}}
+.vd main{padding-bottom:40px;min-width:0}
+.vd .blob{position:relative;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:44px 40px;margin-bottom:34px}
+.vd .b1{background:var(--gl);border-radius:60px 130px 70px 140px/80px 60px 110px 70px;min-height:68vh;display:flex;flex-direction:column;justify-content:center}
+.vd .b2{background:#fff;border-radius:130px 50px 120px 60px/60px 120px 70px 110px}
+.vd .b3{background:var(--gd);color:#fff;border-radius:50px 140px 60px 120px/110px 70px 120px 60px}
+.vd .b4{background:var(--p);color:#fff;border-radius:120px 60px 140px 50px/70px 110px 60px 120px;padding-left:0;padding-right:0}
+.vd .b4 h2,.vd .b4 .sub{padding:0 40px}
+.vd .kick{display:inline-block;font-weight:800;font-size:14px;background:var(--ink);color:var(--gl);border-radius:999px;padding:4px 14px;align-self:flex-start;margin-bottom:14px}
+.vd h1{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(40px,6vw,70px);line-height:.98;margin:0 0 14px}
+.vd h1 u{text-decoration:none;color:var(--p);background:linear-gradient(transparent 70%,#fff 70%)}
+.vd .b1 p{font-size:19px;max-width:30em;margin:0 0 22px}
+.vd .scrollcue{margin-top:18px;font-weight:800;color:var(--gd);animation:vdCue 1.2s ease-in-out infinite alternate}
+@keyframes vdCue{to{transform:translateY(6px)}}
+.vd h2{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(34px,4.6vw,50px);line-height:1;margin:0 0 8px}
+.vd .sub{margin:0 0 24px;opacity:.85}
+.vd .bubbles{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;padding:10px 0}
+.vd .bb{border:3px solid var(--ink);border-radius:50%;display:grid;place-items:center;text-align:center;font-family:'Baloo 2',sans-serif;font-weight:800;line-height:1.1;padding:14px;box-shadow:4px 4px 0 var(--ink);animation:vdFloat 3s ease-in-out infinite alternate}
+.vd .bb:nth-child(1){width:170px;height:170px;background:var(--gl);font-size:21px}
+.vd .bb:nth-child(2){width:150px;height:150px;background:var(--pl);font-size:19px;animation-delay:-1s}
+.vd .bb:nth-child(3){width:140px;height:140px;background:#FFE89A;font-size:18px;animation-delay:-2s}
+.vd .bb:nth-child(4){width:120px;height:120px;background:#fff;font-size:15px;animation-delay:-.5s;border-style:dashed}
+.vd .bb:nth-child(5){width:120px;height:120px;background:#fff;font-size:15px;animation-delay:-1.5s;border-style:dashed}
+@keyframes vdFloat{to{transform:translateY(-10px) rotate(3deg)}}
+.vd .steps{display:grid;gap:16px}
+.vd .stp{display:flex;gap:18px;align-items:center;background:rgba(255,255,255,.08);border:3px solid rgba(255,255,255,.25);border-radius:26px;padding:16px 18px;transition:background .3s,border-color .3s,transform .3s}
+.vd .stp.act{background:#fff;color:var(--ink);border-color:var(--ink);transform:scale(1.02);box-shadow:5px 5px 0 var(--ink)}
+.vd .stp .num{flex:none;width:64px;height:64px;border-radius:44% 56% 52% 48%/50% 44% 56% 50%;background:var(--gl);color:var(--ink);border:3px solid var(--ink);display:grid;place-items:center;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:30px}
+.vd .stp h3{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:26px;margin:0;line-height:1.1}
+.vd .stp p{margin:0}
+.vd .car{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 40px 22px;scroll-padding:0 40px;scrollbar-width:none}
+.vd .car::-webkit-scrollbar{display:none}
+.vd .cc{flex:0 0 min(330px,78%);scroll-snap-align:start;background:#fff;color:var(--ink);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:22px;border-radius:36px 18px 40px 16px;position:relative;min-height:240px}
+.vd .cc:nth-child(even){background:var(--gl);border-radius:18px 40px 16px 36px}
+.vd .cc .num{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:70px;line-height:.8;color:var(--p);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
+.vd .cc:nth-child(even) .num{color:#fff}
+.vd .cc h3{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:25px;line-height:1.1;margin:10px 0 6px}
+.vd .cc p{margin:0;font-size:15.5px}
+.vd .cc .lv{position:absolute;top:18px;right:18px;font-size:12px;font-weight:800;background:var(--ink);color:var(--gl);border-radius:999px;padding:2px 10px}
+.vd .cc.soon{background:transparent;color:#fff;border-style:dashed;box-shadow:none}
+.vd .cc.soon .num{color:transparent}
+.vd .carnav{display:flex;align-items:center;justify-content:center;gap:14px}
+.vd .carnav button{width:48px;height:48px;border-radius:50%;border:3px solid var(--ink);background:#fff;color:var(--ink);font-size:22px;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.vd .dots{display:flex;gap:7px}
+.vd .dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.4);border:2px solid var(--ink);transition:.2s}
+.vd .dots i.on{background:var(--gl);width:28px;border-radius:8px}
+.vd .foot{text-align:center;padding:10px 0 30px;font-family:'Baloo 2',sans-serif;font-weight:600;color:#6a6185}
+@media (max-width:900px){
+  .vd .grid{grid-template-columns:1fr}
+  .vd .dock{position:fixed;left:8px;right:8px;bottom:8px;top:auto;height:auto;display:block;pointer-events:none}
+  .vd .dk{display:flex;align-items:flex-end;gap:8px}
+  .vd .dl{width:86px;flex:none;pointer-events:auto}
+  .vd .bub{order:2;margin:0 0 30px;font-size:15px;min-height:0;padding:10px 12px;max-width:calc(100vw - 120px);box-shadow:3px 3px 0 var(--ink);pointer-events:auto}
+  .vd .bub::after{left:-14px;bottom:14px;transform:rotate(135deg)}
+  .vd main{padding-bottom:150px}
+  .vd .blob{padding:30px 22px;box-shadow:6px 6px 0 var(--ink)}
+  .vd .b1{min-height:0;border-radius:40px 80px 46px 90px/56px 40px 70px 50px}
+  .vd .b2,.vd .b3,.vd .b4{border-radius:40px}
+  .vd .b4 h2,.vd .b4 .sub{padding:0 22px}
+  .vd .car{padding:10px 22px 22px;scroll-padding:0 22px}
+  .vd .bb:nth-child(1){width:140px;height:140px;font-size:18px}
+  .vd .bb:nth-child(2){width:125px;height:125px;font-size:16px}
+  .vd .bb:nth-child(3){width:118px;height:118px;font-size:15px}
+  .vd .bb:nth-child(4),.vd .bb:nth-child(5){width:104px;height:104px;font-size:13px}
+  .vd .stp{gap:12px;padding:12px}
+  .vd .stp .num{width:52px;height:52px;font-size:24px}
+  .vd .stp h3{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<div class="sw" role="tablist" aria-label="Versiones de la homepage">
+  <span class="lbl">LinguCompi · divertidas:</span>
+  <button data-v="V3">3 · Mapa (versión anterior)</button>
+  <button data-v="A">A · Cuaderno</button>
+  <button data-v="B">B · Videojuego</button>
+  <button data-v="C">C · Chat con Lingu</button>
+  <button data-v="D">D · Historia con scroll</button>
+</div>
+
+<!-- ===================== V3 ===================== -->
+<div class="ver v3" id="verV3">
+  <div class="in">
+    <header class="top">
+      <span class="logo"><span class="g">Lingu</span><span class="p">Compi</span></span>
+      <a class="btn g" href="#v3-ruta">¡Empezar!</a>
+    </header>
+    <section class="hero">
+      <div class="bubble">¡Hola! Soy <b>Lingu</b> y soy tu <b>compi</b>. ¡Te voy a enseñar lingüística computacional!</div>
+      <div class="big" data-lingu='{"wave":true}'></div>
+      <h1>Programa el lenguaje<br><span class="hl">con un compi al lado</span></h1>
+      <a class="btn" href="#v3-ruta">Ver mi ruta →</a>
+    </section>
+    <section class="blk" id="v3-quien">
+      <h2>¿Esto es para mí?</h2>
+      <div class="chat">
+        <div class="msg me"><div class="av stu">Tú</div><p>Estudio lingüística, pero nunca he programado… ¿esto es para mí?</p></div>
+        <div class="msg lg"><div class="av" data-lingu='{"head":true,"bounce":false}'></div><p>¡Justo para ti! Empezamos desde cero, sin matemáticas difíciles y sin instalar nada.</p></div>
+        <div class="msg me"><div class="av stu">Tú</div><p>¿Y qué voy a aprender?</p></div>
+        <div class="msg lg"><div class="av" data-lingu='{"head":true,"bounce":false,"eyes":"feliz"}'></div><p>A analizar textos con Python y a entender cómo funcionan por dentro los modelos de lenguaje.</p></div>
+      </div>
+    </section>
+    <section class="blk" id="v3-como">
+      <h2>¿Cómo funciona?</h2>
+      <div class="how">
+        <div class="hc"><div class="lgm" data-lingu='{"eyes":"puntos"}'></div><h3>1. Lees</h3><p>Explicaciones cortitas con ejemplos en español.</p></div>
+        <div class="hc"><div class="lgm" data-lingu='{"eyes":"feliz"}'></div><h3>2. Juegas</h3><p>Diagramas que puedes tocar, mover y romper.</p></div>
+        <div class="hc"><div class="lgm" data-lingu='{"eyes":"cursor"}'></div><h3>3. Programas</h3><p>Escribes Python ahí mismo, en el navegador.</p></div>
+      </div>
+    </section>
+    <section class="blk" id="v3-ruta">
+      <h2>Tu ruta</h2>
+      <div class="map" id="v3map"><svg class="path" aria-hidden="true"><path fill="none" stroke="#7B45E0" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 13"/></svg></div>
+    </section>
+    <p class="foot">LinguCompi · hecho con cariño para lingüistas curiosos</p>
+  </div>
+</div>
+
+
+<!-- ======================= A · CUADERNO ======================= -->
+<div class="ver va" id="verA">
+  <div class="in">
+    <header class="top">
+      <span class="logo">Lingu<b>Compi</b><svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 Q50 1 100 7 T197 5" fill="none" stroke="#22B07D" stroke-width="4" stroke-linecap="round"/></svg></span>
+      <a class="fb sk" href="#va-ruta">¡Empezar!</a>
+    </header>
+    <section class="hero">
+      <div>
+        <h1>Aprende <mark>lingüística computacional</mark> con un <mark class="p">compi</mark></h1>
+        <p class="lead">Cursos interactivos en español, desde cero, para estudiantes de lingüística que quieren aprender a programar el lenguaje.</p>
+        <a class="fb sk p" href="#va-ruta">Ver mi lista de cursos →</a>
+      </div>
+      <div class="art">
+        <div class="bub sk" id="vaBub">¡Hola! Soy Lingu y soy tu compi. ¡Te voy a enseñar lingüística computacional!</div>
+        <button class="pola" id="vaPola" aria-label="Tocar a Lingu"><span class="tape"></span><span class="pic" id="vaLingu"></span><span class="cap">Lingu, tu compi</span></button>
+        <span class="hint">¡tócalo! ↶</span>
+      </div>
+    </section>
+    <section class="blk" id="va-quien">
+      <h2>¿Para quién es esto?</h2>
+      <div class="notes">
+        <div class="note"><h3>Estudias lingüística</h3><p>De pregrado o posgrado, vayas en el semestre que vayas.</p></div>
+        <div class="note"><h3>Nunca has programado</h3><p>Empezamos desde la primera línea de código. Cero pena.</p></div>
+        <div class="note"><h3>Te da curiosidad la IA</h3><p>Quieres saber cómo las máquinas “entienden” el lenguaje.</p></div>
+      </div>
+      <div class="stampw"><span class="stamp">Sin matemáticas difíciles · Sin instalar nada</span></div>
+    </section>
+    <section class="blk" id="va-como">
+      <h2>¿Cómo funciona?</h2>
+      <div class="pols">
+        <div class="pc"><div class="pic" data-lingu='{"eyes":"puntos"}'></div><h3>1. Lees</h3><p>Explicaciones cortitas con ejemplos del español.</p></div>
+        <svg class="arrow" viewBox="0 0 60 30" aria-hidden="true"><path d="M4 18 Q22 4 40 14 T54 14 M46 7 L55 14 L46 21" fill="none" stroke="#7B45E0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="pc"><div class="pic" data-lingu='{"eyes":"feliz"}'></div><h3>2. Juegas</h3><p>Diagramas que puedes tocar y mover.</p></div>
+        <svg class="arrow" viewBox="0 0 60 30" aria-hidden="true"><path d="M4 14 Q20 24 36 14 T54 14 M46 7 L55 14 L46 21" fill="none" stroke="#7B45E0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="pc"><div class="pic" data-lingu='{"eyes":"cursor"}'></div><h3>3. Programas</h3><p>Python ahí mismo, en tu navegador.</p></div>
+      </div>
+    </section>
+    <section class="blk" id="va-ruta">
+      <h2>Mi lista de cursos <span class="prog" id="vaProg">0/5</span></h2>
+      <p class="sub">Tacha cada curso cuando lo termines. ¡Ve en orden!</p>
+      <ul class="check" id="vaList"></ul>
+      <div class="end"><span class="mini" id="vaEndL"></span><div class="bub sk" id="vaEndBub">¡Tú puedes! Empieza por Python.</div></div>
+    </section>
+    <p class="foot">LinguCompi · hecho a mano para lingüistas curiosos ✎</p>
+  </div>
+</div>
+
+<!-- ======================= B · VIDEOJUEGO ======================= -->
+<div class="ver vb" id="verB">
+  <div class="in">
+    <header class="hud">
+      <span class="logo">LinguCompi</span>
+      <span class="stats"><span class="hearts">♥♥♥</span><span class="xp" id="vbXPw">XP <b id="vbXP">0</b></span></span>
+    </header>
+    <section class="title">
+      <p class="pre">★ Un juego para lingüistas ★</p>
+      <h1 class="big">LinguCompi</h1>
+      <div class="stage"><div class="spot"></div><div class="lg" data-lingu='{"wave":true}'></div></div>
+      <div class="dialog"><b>LINGU</b><p id="vbDlg"></p><span class="tri">▼</span></div>
+      <a class="start" href="#vb-quien">▶ START</a>
+    </section>
+    <section class="panel" id="vb-quien">
+      <h2>¿Quién puede jugar?</h2>
+      <p class="sub">Elige tu personaje (spoiler: todos pueden jugar).</p>
+      <div class="chars">
+        <button class="ch"><span class="ok">✓ ¡Puedes jugar!</span><span class="av">Aa</span><h3>Estudias lingüística</h3>
+          <div class="stat"><span>Lingüística</span><span class="bars"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span></div>
+          <div class="stat"><span>Programación</span><span class="bars"><i></i><i></i><i></i><i></i><i></i></span><small>¡No importa!</small></div></button>
+        <button class="ch"><span class="ok">✓ ¡Puedes jugar!</span><span class="av">&gt;_</span><h3>Nunca has programado</h3>
+          <div class="stat"><span>Ganas de aprender</span><span class="bars"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span></div>
+          <div class="stat"><span>Experiencia</span><span class="bars"><i></i><i></i><i></i><i></i><i></i></span><small>Empezamos desde cero.</small></div></button>
+        <button class="ch"><span class="ok">✓ ¡Puedes jugar!</span><span class="av">✦</span><h3>Te da curiosidad la IA</h3>
+          <div class="stat"><span>Curiosidad</span><span class="bars"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span></div>
+          <div class="stat"><span>Matemáticas</span><span class="bars"><i class="f"></i><i></i><i></i><i></i><i></i></span><small>Con lo básico basta.</small></div></button>
+      </div>
+      <p class="tip"><b>LINGU:</b> No necesitas matemáticas avanzadas ni instalar nada. Todo funciona en tu navegador.</p>
+    </section>
+    <section class="panel" id="vb-como">
+      <h2>Reglas del juego</h2>
+      <p class="sub">Cada lección tiene 3 pasos. Toca las cartas para voltearlas.</p>
+      <div class="cards">
+        <button class="fc"><span class="inr"><span class="fr"><span class="cn">1</span><span class="lgm" data-lingu='{"eyes":"puntos","bounce":false}'></span><h3>Lee</h3><small>toca para voltear ↻</small></span><span class="bk"><h3>Lee</h3>Explicaciones cortas, con ejemplos tomados del español: clíticos, concordancia, polisemia…</span></span></button>
+        <button class="fc"><span class="inr"><span class="fr"><span class="cn">2</span><span class="lgm" data-lingu='{"eyes":"feliz","bounce":false}'></span><h3>Juega</h3><small>toca para voltear ↻</small></span><span class="bk"><h3>Juega</h3>Diagramas interactivos: mueve, toca y rompe los conceptos para ver cómo funcionan.</span></span></button>
+        <button class="fc"><span class="inr"><span class="fr"><span class="cn">3</span><span class="lgm" data-lingu='{"eyes":"cursor","bounce":false}'></span><h3>Programa</h3><small>toca para voltear ↻</small></span><span class="bk"><h3>Programa</h3>Escribe y ejecuta Python ahí mismo, en el navegador. Sin instalar nada.</span></span></button>
+      </div>
+    </section>
+    <section class="panel" id="vb-ruta">
+      <h2>El tablero</h2>
+      <p class="sub">La ruta de cursos, en orden. Tira el dado o toca una casilla.</p>
+      <div class="board" id="vbBoard"><svg class="path" aria-hidden="true"><path fill="none" stroke="#1C1530" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 14"/></svg><div class="token" id="vbTok"></div></div>
+      <div class="ctrl">
+        <button class="die" id="vbDie" aria-label="Tirar dado"></button>
+        <button class="fb" id="vbRoll">Tirar dado</button>
+        <div class="info" id="vbInfo"></div>
+      </div>
+    </section>
+    <p class="foot">LinguCompi · GAME OVER? ¡Nunca! Siempre hay otro nivel.</p>
+  </div>
+</div>
+
+<!-- ======================= C · CHAT ======================= -->
+<div class="ver vc" id="verC">
+  <div class="in">
+    <header class="top">
+      <span class="logo">Lingu<b>Compi</b></span>
+      <a class="fb" href="#" id="vcStart">¡Empezar!</a>
+    </header>
+    <div class="grid">
+      <div class="side">
+        <h1>Aprende lingüística computacional <span>chateando con tu compi</span></h1>
+        <div class="big" id="vcBig"></div>
+        <p class="hint">Toca las respuestas rápidas para preguntarle a Lingu ↓</p>
+      </div>
+      <div class="phone">
+        <div class="ph-head"><span class="av" data-lingu='{"head":true,"bounce":false}'></span><div><b>Lingu</b><small id="vcStatus">en línea</small></div><button class="rs" id="vcReset" aria-label="Reiniciar chat">↻</button></div>
+        <div class="msgs" id="vcMsgs" aria-live="polite"></div>
+        <div class="chips" id="vcChips"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= D · HISTORIA ======================= -->
+<div class="ver vd" id="verD">
+  <div class="in">
+    <header class="top"><span class="logo"><span>Lingu</span><b>Compi</b></span><a class="fb" href="#vd-ruta">¡Empezar!</a></header>
+    <div class="grid">
+      <aside class="dock"><div class="dk"><div class="bub" id="vdBub"></div><button class="dl" id="vdL" aria-label="Tocar a Lingu"></button></div></aside>
+      <main>
+        <section class="blob b1" data-say="¡Hola! Soy Lingu y soy tu compi. Te voy a enseñar lingüística computacional. ¡Baja conmigo!" data-eyes="prompt" data-wave="1">
+          <span class="kick">Lingüística computacional para lingüistas</span>
+          <h1>Tu compi para aprender a <u>programar el lenguaje</u></h1>
+          <p>Cursos interactivos, en español y desde cero. Lingu te acompaña en cada paso.</p>
+          <div><a class="fb p" href="#vd-ruta">Ver la ruta</a></div>
+          <div class="scrollcue">↓ baja para conocer más</div>
+        </section>
+        <section class="blob b2" id="vd-quien" data-say="¿Estudias lingüística y nunca has programado? ¡Esto es justo para ti!" data-eyes="feliz">
+          <h2>¿Para quién es?</h2>
+          <p class="sub">Si te identificas con alguna de estas burbujas, estás en el lugar correcto.</p>
+          <div class="bubbles">
+            <span class="bb">Estudiantes de lingüística</span>
+            <span class="bb">Sin experiencia programando</span>
+            <span class="bb">Curiosos por la IA</span>
+            <span class="bb">Sin matemáticas difíciles</span>
+            <span class="bb">Sin instalar nada</span>
+          </div>
+        </section>
+        <section class="blob b3" id="vd-como" data-say="Cada lección tiene tres pasos. ¡Míralos!" data-eyes="puntos">
+          <h2>¿Cómo funciona?</h2>
+          <p class="sub">Tres pasos que se repiten en cada lección.</p>
+          <div class="steps">
+            <div class="stp" data-say="Primero lees: explicaciones cortitas con ejemplos del español." data-eyes="puntos"><span class="num">1</span><div><h3>Lees</h3><p>Explicaciones cortas, con ejemplos del español.</p></div></div>
+            <div class="stp" data-say="Luego juegas con diagramas que puedes tocar y mover." data-eyes="feliz"><span class="num">2</span><div><h3>Juegas</h3><p>Diagramas interactivos que puedes tocar y mover.</p></div></div>
+            <div class="stp" data-say="¡Y programas! Python corre ahí mismo, en tu navegador." data-eyes="cursor"><span class="num">3</span><div><h3>Programas</h3><p>Python en el navegador, sin instalar nada.</p></div></div>
+          </div>
+        </section>
+        <section class="blob b4" id="vd-ruta" data-say="¡Esta es tu ruta! Desliza para ver los 5 cursos." data-eyes="emocion">
+          <h2>Tu ruta</h2>
+          <p class="sub">Cinco cursos, en orden. Desliza →</p>
+          <div class="car" id="vdCar"></div>
+          <div class="carnav"><button id="vdPrev" aria-label="Anterior">←</button><div class="dots" id="vdDots"></div><button id="vdNext" aria-label="Siguiente">→</button></div>
+        </section>
+        <p class="foot">LinguCompi · Lingu te espera en el curso 1</p>
+      </main>
+    </div>
+  </div>
+</div>
+
+<script>
+const COURSES=[
+ {t:'Python: de 0 a NLP',lvl:'Inicial',d:'Aprende a programar desde la primera línea con ejemplos lingüísticos: strings, listas, Pandas, NumPy y spaCy.'},
+ {t:'Tokenización',lvl:'Inicial',d:'¿Qué es una palabra? De cortar por espacios a BPE y SentencePiece, y por qué el español “cuesta” más tokens.'},
+ {t:'Modelos básicos de NLP',lvl:'Intermedio',d:'Bag of words, TF-IDF, Naive Bayes y random forest: tus primeros clasificadores de texto.'},
+ {t:'Embeddings',lvl:'Intermedio',d:'El significado como vector: co-ocurrencia, word2vec, analogías y los sesgos que esconden.'},
+ {t:'Arquitecturas para NLP',lvl:'Avanzado',d:'RNN, LSTM, atención y Transformers, explicados paso a paso con diagramas.'}
+];
+const $=id=>document.getElementById(id);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ---------------- Lingu ---------------- */
+function lingu(o={}){
+  const {wave=false,eyes='prompt',mouth='sonrisa',bounce=true,head=false}=o;
+  const I='#1a1a1a';
+  const S=w=>`fill="none" stroke="${I}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
+  const blink='<animate attributeName="opacity" values="1;0" keyTimes="0;0.5" calcMode="discrete" dur="1.05s" repeatCount="indefinite"/>';
+  const heart=(x,y)=>`<path d="M${x} ${y+12} C${x-2} ${y+10} ${x-17} ${y+2} ${x-17} ${y-6} C${x-17} ${y-14} ${x-8} ${y-17} ${x} ${y-9} C${x+8} ${y-17} ${x+17} ${y-14} ${x+17} ${y-6} C${x+17} ${y+2} ${x+2} ${y+10} ${x} ${y+12} Z" fill="#E8476A" stroke="${I}" stroke-width="4" stroke-linejoin="round"/>`;
+  const E={
+    prompt:`<path d="M111 199 L129 212 L111 225" ${S(6)}/><line x1="271" y1="239" x2="295" y2="239" ${S(6)}>${blink}</line>`,
+    feliz:`<path d="M107 218 L120 204 L133 218" ${S(6)}/><path d="M270 232 L283 218 L296 232" ${S(6)}/>`,
+    cursor:`<rect x="112" y="197" width="16" height="30" rx="1.5" fill="${I}">${blink}</rect><rect x="275" y="211" width="16" height="30" rx="1.5" fill="${I}">${blink}</rect>`,
+    puntos:`<g><animateTransform attributeName="transform" type="translate" values="0 0;-6 1;0 -3;6 1;0 0" dur="5s" repeatCount="indefinite"/><circle cx="120" cy="212" r="9" fill="${I}"/><circle cx="283" cy="226" r="9" fill="${I}"/></g>`,
+    emocion:`<path d="M110 200 L129 212 L110 224" ${S(6)}/><path d="M293 214 L274 226 L293 238" ${S(6)}/>`,
+    corazon:heart(120,212)+heart(283,226)
+  };
+  const M={
+    sonrisa:`<path d="M195 246 Q206 258 219 247" ${S(6)}><animateTransform attributeName="transform" type="rotate" values="-6 207 250;6 207 250;-6 207 250" dur="3.6s" repeatCount="indefinite"/></path>`,
+    grande:`<path d="M195 243 L219 243 Q218 260 207 260 Q196 260 195 243 Z" fill="${I}" stroke="${I}" stroke-width="3" stroke-linejoin="round"/><ellipse cx="207" cy="254.5" rx="5" ry="2.6" fill="#ff8aa0"/>`,
+    o:`<ellipse cx="207" cy="250" rx="6" ry="7.5" ${S(5)}/>`
+  };
+  const rArm=wave
+    ?`<g><animateTransform attributeName="transform" type="rotate" values="-8 356 274;18 356 274;-8 356 274" dur="1.1s" repeatCount="indefinite"/><polyline points="356,274 376,252 386,222" ${S(8)}/><path d="M386 222 L379 215 M386 222 L388 211 M386 222 L395 216" ${S(8)}/></g>`
+    :`<polyline points="268,298 274,310 277,326" ${S(8)}/><path d="M277 326 L271 332 M277 326 L278 335 M277 326 L284 331" ${S(8)}/>`;
+  const hop=bounce?'<animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="2s" repeatCount="indefinite"/>':'';
+  return `<svg class="lingu" viewBox="${head?'22 22 380 300':'20 18 385 362'}" role="img" aria-label="Lingu">
+  ${head?'':`<g ${S(9)}><polyline points="163,262 165,359 136,360"/><polyline points="217,262 215,359 243,367"/></g>`}
+  <g>${hop}
+    ${head?'':`<polyline points="92,280 85,302 79,325" ${S(8)}/><path d="M79 325 L73 331 M79 325 L79 334 M79 325 L86 330" ${S(8)}/>${rArm}`}
+    <line x1="191" y1="103" x2="190" y2="60" ${S(8)}/>
+    <circle cx="194" cy="45" r="14" fill="#fff" stroke="${I}" stroke-width="9"/>
+    <path d="M71 103 C130 99 250 99 311 104 C316 160 315 230 312 284 C230 290 140 288 72 282 C66 220 66 160 71 103 Z" fill="#BDEBD9" stroke="${I}" stroke-width="9" stroke-linejoin="round"/>
+    ${M[mouth]||M.sonrisa}
+    <g fill="rgba(255,255,255,.28)" stroke="${I}" stroke-width="9"><circle cx="107" cy="210" r="76"/><circle cx="298" cy="230" r="70"/><line x1="181" y1="220" x2="230" y2="220" stroke-linecap="round"/></g>
+    <g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".95"><path d="M58 178 Q63 159 81 150"/><path d="M255 198 Q260 179 276 172"/></g>
+    <g class="lg-eyes">${E[eyes]||E.prompt}</g>
+  </g></svg>`;
+}
+function fillLingus(root=document){root.querySelectorAll('[data-lingu]').forEach(el=>{el.innerHTML=lingu(JSON.parse(el.dataset.lingu||'{}'));el.removeAttribute('data-lingu')})}
+fillLingus();
+
+function drawPath(container,nodes,pathEl,mode){
+  const svg=pathEl.ownerSVGElement, r=container.getBoundingClientRect();
+  if(!r.width)return;
+  svg.setAttribute('width',r.width);svg.setAttribute('height',r.height);
+  const pts=[...nodes].map(n=>{const q=n.getBoundingClientRect();return[q.left-r.left+q.width/2,q.top-r.top+q.height/2]});
+  let d=`M${pts[0][0]} ${pts[0][1]}`;
+  for(let i=1;i<pts.length;i++){
+    const[a,b]=pts[i-1],[c,e]=pts[i];
+    if(Math.abs(c-a)>Math.abs(e-b)){const dx=(c-a)*.5;d+=` C${a+dx} ${b} ${c-dx} ${e} ${c} ${e}`}
+    else{const dy=(e-b)*.5;d+=` C${a} ${b+dy} ${c} ${e-dy} ${c} ${e}`}
+  }
+  pathEl.setAttribute('d',d);
+}
+
+/* ======================= A ======================= */
+const A_SAY=[
+ {t:'¡Hola! Soy Lingu y soy tu compi. ¡Te voy a enseñar lingüística computacional!',e:'prompt',w:true},
+ {t:'¿Sabías que el español suele necesitar más tokens que el inglés para decir lo mismo?',e:'puntos'},
+ {t:'Psst… no necesitas matemáticas avanzadas para empezar.',e:'feliz'},
+ {t:'> _ Estoy esperando tu primera línea de código.',e:'cursor'},
+ {t:'¡Jajaja, me haces cosquillas!',e:'emocion',m:'grande'}
+];
+let aIdx=0;
+function aSet(i){const s=A_SAY[i];$('vaLingu').innerHTML=lingu({eyes:s.e,wave:!!s.w,mouth:s.m||'sonrisa'});const b=$('vaBub');b.textContent=s.t;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+aSet(0);
+$('vaPola').onclick=()=>{aIdx=(aIdx+1)%A_SAY.length;aSet(aIdx)};
+$('vaList').innerHTML=COURSES.map((c,i)=>`<li><label><input type="checkbox"><span class="box sk"><svg viewBox="0 0 40 40"><path d="M8 21 L17 30 L33 9"/></svg></span><span class="ct"><span class="tag">${c.lvl}</span><h3>${i+1}. ${c.t}</h3><p>${c.d}</p></span></label></li>`).join('');
+$('vaEndL').innerHTML=lingu({eyes:'prompt'});
+const A_END=['¡Tú puedes! Empieza por Python.','¡Bien! Un curso menos.','¡Vas volando!','¡Ya casi llegas a los Transformers!','¡Uno más y terminas!','¡LO LOGRASTE! Eres oficialmente mi compi.'];
+$('vaList').addEventListener('change',()=>{
+  const n=$('vaList').querySelectorAll('input:checked').length;
+  $('vaProg').textContent=`${n}/5`;
+  const b=$('vaEndBub');b.textContent=A_END[n];b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+  $('vaEndL').innerHTML=lingu({eyes:n===5?'corazon':n>0?'feliz':'prompt',mouth:n===5?'grande':'sonrisa',wave:n===5});
+});
+
+/* ======================= B ======================= */
+let xp=0;
+function addXP(n){xp+=n;$('vbXP').textContent=xp;const w=$('vbXPw');w.classList.remove('bump');void w.offsetWidth;w.classList.add('bump')}
+let bTyping;
+function bType(){
+  const el=$('vbDlg'),txt='¡Hola! Soy Lingu y soy tu compi. Te voy a enseñar lingüística computacional. ¿Listo para jugar?';
+  clearInterval(bTyping);el.textContent='';let i=0;
+  bTyping=setInterval(()=>{el.textContent=txt.slice(0,++i);if(i>=txt.length)clearInterval(bTyping)},28);
+}
+document.querySelectorAll('.vb .ch').forEach(c=>c.onclick=()=>{if(!c.classList.contains('sel'))addXP(10);c.classList.add('sel')});
+document.querySelectorAll('.vb .fc').forEach(c=>c.onclick=()=>{if(!c.dataset.seen){addXP(5);c.dataset.seen=1}c.classList.toggle('flip')});
+const TILES=[{sp:1,t:'Salida',n:'★'},...COURSES.map((c,i)=>({...c,n:i+1})),{sp:1,t:'Meta',n:'⚑'}];
+const board=$('vbBoard');
+board.insertAdjacentHTML('beforeend',TILES.map((t,i)=>`<button class="tile${t.sp?' sp':''}${i%2===0&&!t.sp?' alt':''}" data-i="${i}"><span class="n">${t.n}</span><h4>${t.t}</h4></button>`).join(''));
+$('vbTok').innerHTML=lingu({bounce:false,eyes:'prompt'});
+let bPos=0,bBusy=false;
+function bInfo(){
+  const t=TILES[bPos];let h;
+  if(bPos===0)h='<b>Salida</b><p>¡Aquí empieza todo! Tira el dado para avanzar por la ruta de cursos.</p>';
+  else if(bPos===TILES.length-1)h='<b>¡Meta!</b><p>Completaste la ruta. Pronto habrá más niveles: sintaxis, fonética, NLP para nuestras lenguas… <a href="#" id="vbReset">Volver a la salida</a></p>';
+  else h=`<b>Curso ${bPos}: ${t.t}</b><span class="lv">${t.lvl}</span><p>${t.d}</p>`;
+  $('vbInfo').innerHTML=h;
+  const r=$('vbReset');if(r)r.onclick=e=>{e.preventDefault();bGo(0,true)};
+  board.querySelectorAll('.tile').forEach((el,i)=>el.classList.toggle('act',i===bPos));
+}
+function bPlace(hop=true){
+  const tile=board.querySelectorAll('.tile')[bPos],tok=$('vbTok');
+  const r=board.getBoundingClientRect(),q=tile.getBoundingClientRect();
+  if(!r.width)return;
+  const w=tok.offsetWidth,h=w*362/385,mobile=innerWidth<=860;
+  tok.style.left=(mobile?q.right-r.left-w-8:q.left-r.left+q.width/2-w/2)+'px';
+  tok.style.top=(mobile?q.top-r.top+q.height/2-h*.62:q.top-r.top-h+10)+'px';
+  if(hop){tok.classList.remove('hop');void tok.offsetWidth;tok.classList.add('hop')}
+}
+async function bGo(target,jump=false){
+  if(bBusy)return;bBusy=true;
+  if(jump){bPos=target;bPlace()}
+  else while(bPos!==target){bPos+=target>bPos?1:-1;bPlace();await sleep(300)}
+  bInfo();
+  $('vbTok').innerHTML=lingu({bounce:false,eyes:bPos===TILES.length-1?'corazon':bPos?'feliz':'prompt',mouth:bPos===TILES.length-1?'grande':'sonrisa'});
+  bBusy=false;
+}
+function dieFace(v){const on={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]}[v];$('vbDie').innerHTML=[...Array(9)].map((_,i)=>`<i class="${on.includes(i)?'on':''}"></i>`).join('')}
+dieFace(1);
+async function bRoll(){
+  if(bBusy)return;
+  if(bPos===TILES.length-1){bGo(0,true);return}
+  const d=$('vbDie');d.classList.remove('roll');void d.offsetWidth;d.classList.add('roll');
+  for(let k=0;k<6;k++){dieFace(1+Math.floor(Math.random()*6));await sleep(70)}
+  const v=1+Math.floor(Math.random()*3);dieFace(v);addXP(20);
+  await sleep(150);bGo(Math.min(bPos+v,TILES.length-1));
+}
+$('vbDie').onclick=bRoll;$('vbRoll').onclick=bRoll;
+board.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t){addXP(5);bGo(+t.dataset.i)}});
+function bLayout(){drawPath(board,board.querySelectorAll('.tile .n'),board.querySelector('svg.path path'));bPlace(false)}
+bInfo();
+
+/* ======================= C ======================= */
+let cRun=0,cDone=new Set();
+const msgs=$('vcMsgs'),chips=$('vcChips');
+const mobileC=()=>innerWidth<=900;
+function cScroll(){if(mobileC()){const ph=document.querySelector('.vc .phone');const b=ph.getBoundingClientRect().bottom;if(b>innerHeight)scrollBy({top:b-innerHeight+10,behavior:'smooth'})}else msgs.scrollTop=msgs.scrollHeight}
+function cBig(eyes,mouth){$('vcBig').innerHTML=lingu({wave:eyes==='prompt',eyes,mouth})}
+function add(cls,html){const d=document.createElement('div');d.className='m '+cls;d.innerHTML=html;msgs.appendChild(d);fillLingus(d);cScroll();return d}
+async function bot(html,cls='bot',wait=700){
+  const run=cRun;$('vcStatus').textContent='escribiendo…';cBig('puntos');
+  const t=add('bot typing','<i></i><i></i><i></i>');
+  await sleep(wait);t.remove();
+  if(run!==cRun)return false;
+  $('vcStatus').textContent='en línea';cBig('prompt');
+  add(cls,html);return true;
+}
+function setChips(){
+  const opts=[['quien','¿Para quién es?'],['como','¿Cómo funciona?'],['ruta','Muéstrame la ruta']].filter(o=>!cDone.has(o[0]));
+  let h=opts.map(o=>`<button class="chip" data-k="${o[0]}">${o[1]}</button>`).join('');
+  if(opts.length>1)h+=`<button class="chip" data-k="todo">Muéstrame todo</button>`;
+  if(!opts.length)h=`<button class="chip go" data-k="start">¡Quiero empezar!</button>`;
+  chips.innerHTML=h;
+}
+const ANS={
+ quien:async()=>await bot('¡Es para ti si estudias lingüística!')&&await bot('<ul class="chk"><li>Estudias lingüística (pregrado o posgrado)</li><li>Nunca has programado, o casi nunca</li><li>Te da curiosidad cómo la IA procesa el lenguaje</li></ul>','bot rich',600)&&await bot('Y tranqui: no necesitas matemáticas avanzadas ni instalar nada.'),
+ como:async()=>await bot('Cada lección tiene 3 pasos:')&&await bot(`<div class="how"><div><span class="lgm" data-lingu='{"eyes":"puntos","bounce":false}'></span><b>1. Lees</b><small>Explicaciones cortas con ejemplos del español</small></div><div><span class="lgm" data-lingu='{"eyes":"feliz","bounce":false}'></span><b>2. Juegas</b><small>Diagramas que puedes tocar y mover</small></div><div><span class="lgm" data-lingu='{"eyes":"cursor","bounce":false}'></span><b>3. Programas</b><small>Python en el navegador</small></div></div>`,'bot rich',600),
+ ruta:async()=>await bot('¡Esta es tu ruta, en orden!')&&await bot(`<ol class="route">${COURSES.map((c,i)=>`<li><span class="n">${i+1}</span><b>${c.t}</b><small>${c.d}</small></li>`).join('')}</ol><a class="fb" href="#">Empezar con Python →</a>`,'bot rich',800)
+};
+async function ask(k,label){
+  const run=cRun;chips.innerHTML='';
+  if(k==='start'){add('me','¡Quiero empezar!');await bot('¡Vamos! Te espero en el curso de Python.')&&await bot(`<span data-lingu='{"eyes":"corazon","mouth":"grande","wave":true}'></span>`,'stk',500);if(run===cRun)chips.innerHTML='<button class="chip" data-k="reset">↻ Volver a empezar</button>';return}
+  if(k==='reset'){cStart();return}
+  add('me',label);
+  const keys=k==='todo'?['quien','como','ruta'].filter(x=>!cDone.has(x)):[k];
+  for(const x of keys){if(run!==cRun)return;cDone.add(x);await ANS[x]();}
+  if(run===cRun)setChips();
+}
+chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)ask(c.dataset.k,c.textContent)});
+async function cStart(){
+  cRun++;const run=cRun;cDone=new Set();msgs.innerHTML='';chips.innerHTML='';cBig('prompt');
+  if(!await bot('¡Hola, hola!',undefined,600))return;
+  if(!await bot(`<span data-lingu='{"wave":true}'></span>`,'stk',500))return;
+  if(!await bot('Soy Lingu y soy tu compi. Te voy a enseñar lingüística computacional.'))return;
+  if(!await bot('¿Qué quieres saber?',undefined,500))return;
+  if(run===cRun)setChips();
+}
+$('vcReset').onclick=cStart;
+$('vcStart').onclick=e=>{e.preventDefault();if(!cDone.size)ask('todo','Muéstrame todo')};
+
+/* ======================= D ======================= */
+const vdL=$('vdL'),vdBub=$('vdBub');
+let dState={eyes:'prompt',wave:true,mouth:'sonrisa',say:''},dLock=false;
+function dRender(s){vdL.innerHTML=lingu({eyes:s.eyes,wave:s.wave,mouth:s.mouth||'sonrisa'})}
+function dSay(t){if(vdBub.textContent===t)return;vdBub.textContent=t;vdBub.classList.remove('pop');void vdBub.offsetWidth;vdBub.classList.add('pop')}
+function dSet(s){const ch=s.eyes!==dState.eyes||s.wave!==dState.wave||s.mouth!==dState.mouth;dState={...dState,...s};if(dLock)return;if(ch)dRender(dState);dSay(dState.say)}
+dRender(dState);dSay('¡Hola! Soy Lingu y soy tu compi. Te voy a enseñar lingüística computacional. ¡Baja conmigo!');
+const car=$('vdCar');
+car.innerHTML=COURSES.map((c,i)=>`<div class="cc"><span class="lv">${c.lvl}</span><div class="num">${i+1}</div><h3>${c.t}</h3><p>${c.d}</p></div>`).join('')+`<div class="cc soon"><div class="num">+</div><h3>Más cursos pronto</h3><p>Sintaxis, fonética, NLP para nuestras lenguas…</p></div>`;
+const cards=[...car.children];
+$('vdDots').innerHTML=cards.map(()=>'<i></i>').join('');
+let dIdx=-1,inRuta=false;
+function dCarUpdate(){
+  const step=cards[1].offsetLeft-cards[0].offsetLeft;
+  const i=Math.max(0,Math.min(cards.length-1,Math.round(car.scrollLeft/step)));
+  if(i===dIdx)return;dIdx=i;
+  $('vdDots').querySelectorAll('i').forEach((d,k)=>d.classList.toggle('on',k===i));
+  if(inRuta&&car.scrollLeft>4)dSet({eyes:i===cards.length-1?'corazon':'emocion',wave:false,say:i<COURSES.length?`Curso ${i+1}: ${COURSES[i].t}. ${i===0?'¡Empieza aquí!':'¡Te va a encantar!'}`:'¡Y vienen más cursos pronto!'});
+}
+car.addEventListener('scroll',()=>requestAnimationFrame(dCarUpdate));
+$('vdPrev').onclick=()=>car.scrollBy({left:-(cards[1].offsetLeft-cards[0].offsetLeft),behavior:'smooth'});
+$('vdNext').onclick=()=>car.scrollBy({left:cards[1].offsetLeft-cards[0].offsetLeft,behavior:'smooth'});
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target;
+    inRuta=el.id==='vd-ruta';
+    if(el.classList.contains('stp')){document.querySelectorAll('.vd .stp').forEach(s=>s.classList.toggle('act',s===el))}
+    else if(el.id!=='vd-como')document.querySelectorAll('.vd .stp').forEach(s=>s.classList.remove('act'));
+    dSet({eyes:el.dataset.eyes,wave:!!el.dataset.wave,mouth:'sonrisa',say:el.dataset.say});
+  });
+},{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('.vd [data-say]').forEach(el=>io.observe(el));
+const D_FUN=['¡Ey, eso hace cosquillas!','¿Sabías que "dámelo" son tres palabras en una?','> _ Listo para tu primera línea de código.','¡Wiii!'];
+vdL.onclick=()=>{
+  vdL.classList.remove('jump');void vdL.offsetWidth;vdL.classList.add('jump');
+  dLock=true;vdL.innerHTML=lingu({eyes:'emocion',mouth:'grande'});dSay(D_FUN[Math.floor(Math.random()*D_FUN.length)]);
+  clearTimeout(vdL._t);vdL._t=setTimeout(()=>{dLock=false;dRender(dState);dSay(dState.say)},1800);
+};
+addEventListener('mousemove',e=>{
+  if(!$('verD').classList.contains('on'))return;
+  const g=vdL.querySelector('.lg-eyes');if(!g)return;
+  const r=vdL.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.55;
+  const dx=Math.max(-1,Math.min(1,(e.clientX-cx)/400)),dy=Math.max(-1,Math.min(1,(e.clientY-cy)/400));
+  g.setAttribute('transform',`translate(${(dx*9).toFixed(1)} ${(dy*7).toFixed(1)})`);
+});
+
+/* ======================= V3 original (sin cambios) ======================= */
+(()=>{
+const map=document.getElementById('v3map');
+map.insertAdjacentHTML('beforeend',COURSES.map((c,i)=>`
+  <div class="st${i%2?' alt':''}"><div class="badge">${i+1}</div><div class="sc">${i===0?`<div class="here"><span>¡Empieza aquí!</span><div data-lingu='{"eyes":"feliz"}'></div></div>`:''}<span class="tag">${c.lvl}</span><h3>${c.t}</h3><p>${c.d}</p></div></div>`).join('')+
+  `<div class="st soon"><div class="badge">⚑</div><div class="sc"><h3>Más cursos pronto</h3><p>Sintaxis, fonética, NLP para nuestras lenguas…</p></div></div>`);
+map.querySelectorAll('.here [data-lingu]').forEach(el=>el.innerHTML=lingu(JSON.parse(el.dataset.lingu)));
+
+function drawMap(){
+  const svg=map.querySelector('svg.path'), path=svg.querySelector('path');
+  const r=map.getBoundingClientRect();
+  if(!r.width)return;
+  svg.setAttribute('width',r.width);svg.setAttribute('height',r.height);
+  const pts=[...map.querySelectorAll('.badge')].map(b=>{const q=b.getBoundingClientRect();return[q.left-r.left+q.width/2,q.top-r.top+q.height/2]});
+  let d=`M${pts[0][0]} ${pts[0][1]}`;
+  for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i],dy=(e-b)*.55;d+=` C${a} ${b+dy} ${c} ${e-dy} ${c} ${e}`}
+  path.setAttribute('d',d);
+}
+
+window.v3DrawMap=drawMap;
+})();
+
+/* ---------------- selector ---------------- */
+let cStarted=false;
+function show(v){
+  document.querySelectorAll('.ver').forEach(s=>s.classList.toggle('on',s.id==='ver'+v));
+  document.querySelectorAll('.sw button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  try{localStorage.setItem('lcf-ver',v)}catch(e){}
+  window.scrollTo({top:0});
+  if(v==='B'){bType();requestAnimationFrame(()=>requestAnimationFrame(bLayout))}
+  if(v==='C'&&!cStarted){cStarted=true;cStart()}
+  if(v==='D')requestAnimationFrame(dCarUpdate);
+  if(v==='V3')requestAnimationFrame(()=>requestAnimationFrame(window.v3DrawMap));
+}
+document.querySelectorAll('.sw button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+addEventListener('resize',()=>{if($('verB').classList.contains('on'))bLayout();if($('verV3').classList.contains('on'))window.v3DrawMap()});
+document.fonts&&document.fonts.ready.then(()=>{if($('verB').classList.contains('on'))bLayout();if($('verV3').classList.contains('on'))window.v3DrawMap()});
+let start='A';try{start=localStorage.getItem('lcf-ver')||'A'}catch(e){}
+show(start);
+</script>
+</body>
+</html>
